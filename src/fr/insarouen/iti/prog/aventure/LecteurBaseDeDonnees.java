@@ -44,45 +44,54 @@ public class LecteurBaseDeDonnees extends BaseDeDonnees
         ResultSetMetaData metaData = table.getMetaData();
         int nombreDAttributs = metaData.getColumnCount();
 
+        String nom, nom_piece, nom_monde;
+
         ArrayList<Object> resultat = new ArrayList<Object>();
         while (table.next())
         {
             switch (nomDeLaTable)
             {
                 case "MONDE":
-                    String nom = table.getString("nom");
+                    nom = table.getString("nom");
                     Monde monde = new Monde(nom);
                     resultat.add(monde);
                     
                 
                 case "PIECE":
-                    String nom = table.getString("nom");
-                    String nom_monde = table.getString("nom_monde");
+                    nom = table.getString("nom");
+                    nom_monde = table.getString("nom_monde");
                     Piece piece = new Piece(nom,this.monde);
                     resultat.add(piece);
 
                 case "PORTE":
-                    String nom = table.getString("nom");
+                    nom = table.getString("nom");
                     Etat etat = (Etat)table.getString("etat");
-                    String nom_monde = table.getString("nom_monde");
+                    nom_monde = table.getString("nom_monde");
                     Porte porte = new Porte(nom,etat,nom_monde);
                     resultat.add(porte);
 
                 case "JOUEURHUMAIN":
-                    String nom = table.getString("nom");
+                    nom = table.getString("nom");
                     int pointsVie = table.getInt("pointsdevie");
                     int pointsForce = table.getInt("pointsdeforce");
-                    String nom_piece = table.getString("nom_piece");
-                    String nom_monde = table.getString("nom_monde");
+                    nom_piece = table.getString("nom_piece");
+                    nom_monde = table.getString("nom_monde");
                     JoueurHumain joueur = new JoueurHumain(nom,monde,pointsVie,pointsForce,nom_piece);
                     resultat.add(joueur);
+                
+                case "PIED_DE_BICHE":
+                    nom = table.getString("nom");
+                    String estDeplacable = table.getString("estDeplacable");
+                    nom_piece = table.getString("nom_piece"); 
+                    PiedDeBiche pdb = new PiedDeBiche(nom, this.monde);
+                    resultat.add(pdb);
                 
             }
         }
         return resultat;
     }
 
-    public Monde chargerPartie() throws SQLException
+    public Monde getMonde() throws SQLException
     {   
         Monde monde = (Monde)(lireObjets("MONDE").get(0));
         this.monde = monde;
@@ -102,6 +111,11 @@ public class LecteurBaseDeDonnees extends BaseDeDonnees
         ArrayList<Object> joueursObj = lireObjets("JOUEURHUMAIN");
         for (Object joueur : joueursObj){
             monde.ajouter((JoueurHumain)joueur);
+        }
+
+        ArrayList<Object> pdbObj = lireObjets("PIED_DE_BICHE");
+        for (Object pdb : pdbObj){
+            monde.ajouter((PiedDeBiche)pdb);
         }
 
 
