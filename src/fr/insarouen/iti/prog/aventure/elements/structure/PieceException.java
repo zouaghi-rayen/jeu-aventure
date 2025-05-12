@@ -4,7 +4,6 @@
 
 
 package fr.insarouen.iti.prog.aventure.elements.structure;
-import fr.insarouen.iti.prog.aventure.ITIAventureException;
 
 
 /**

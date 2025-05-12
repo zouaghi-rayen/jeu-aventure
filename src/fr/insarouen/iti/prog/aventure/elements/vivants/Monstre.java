@@ -5,30 +5,22 @@
 package fr.insarouen.iti.prog.aventure.elements.vivants;
 
 
+import fr.insarouen.iti.prog.aventure.ITIAventureException;
 import fr.insarouen.iti.prog.aventure.Monde;
-import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.Etat;
-import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
 
-import java.util.Arrays;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.stream.Collectors;
 import java.util.List;
 import java.util.ArrayList;
 
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
-import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteFermeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteInexistanteDansLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
-import fr.insarouen.iti.prog.aventure.elements.vivants.ObjetNonPossedeParLeVivantException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleAvecObjetException;
 
@@ -39,16 +31,29 @@ import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleAvecObjetExce
 public class Monstre extends Vivant {
     
     //Constructeur
-    
+     /**
+     * Constructeur de la classe Monstre. Récupère certaines infos de la classe Vivant dont il extends
+     * @param nom Le nom du monstre.
+     * @param monde Le monde dans lequel il est
+     * @param pointsVie Les points de vie.
+     * @param pointsForce Les points de force.
+     * @param piece La piece actuelle du monstre.
+     * @throws NomDEntiteDejaUtiliseDansLeMondeException si on essaie de créer une entié avec un nom déjà pris
+     */    
 
-    public Monstre(String nom, Monde monde, int PV, int PF, Piece piece, Objet ... objets ) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException, VivantAbsentDeLaPieceException{
-        super(nom, monde, PV, PF, piece, objets);
+    public Monstre(String nom, Monde monde, int pointsVie, int pointsForce, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException{
+        super(nom, monde, pointsVie, pointsForce, piece);
     }
 
 
-    public void executer() throws VivantAbsentDeLaPieceException, PorteFermeException, PorteInexistanteDansLaPieceException, ActivationImpossibleAvecObjetException, ObjetAbsentDeLaPieceException, ObjetNonPossedeParLeVivantException, ObjetNonDeplacableException{
-        if (this.getPV() >0){
-            this.setPV(this.getPV()-1);
+    //Methodes
+    /**
+     * Methode qui permet d'executer un tour de monstre : il se deplace et perd un PV
+     * @throws ITIAventureException levé par une méthode appelée dans cette méthode
+     */
+    public void executer() throws ITIAventureException{
+        if (this.getPointVie() >0){
+            this.setPointVie(this.getPointVie()-1);
         }
 
         List<Porte> portes = this.getPiece().getPortes().stream().filter(p->p.getEtat()!=Etat.VERROUILLE).collect(Collectors.toList());

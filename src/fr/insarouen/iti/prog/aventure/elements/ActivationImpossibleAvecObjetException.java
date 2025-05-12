@@ -4,7 +4,6 @@
 
 
 package fr.insarouen.iti.prog.aventure.elements;
-import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleException;
 /**
  * Classe d'exception en cas de problème d'activation, qui herite de ActivationImpossibleException
  */

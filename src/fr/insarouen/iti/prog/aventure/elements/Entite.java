@@ -7,14 +7,16 @@ package fr.insarouen.iti.prog.aventure.elements;
 import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.*;
-
+import java.io.Serializable;
 
 /**
  * Classe abstraite définissant une entité avec un nom et un monde associé.
  */
 
-public abstract class Entite {
+public abstract class Entite implements Serializable{
+    /**le nom de l'entité */
     private String nom;
+    /**le monde dans lequel elle se trouve */
     private Monde monde;
 
     //Constructeur
@@ -25,6 +27,7 @@ public abstract class Entite {
      * 
      * @param nom Le nom de l'entité.
      * @param monde Le monde auquel appartient l'entité.
+     * @throws NomDEntiteDejaUtiliseDansLeMondeException si le nom est déjà pris
      */
 
     public Entite (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{

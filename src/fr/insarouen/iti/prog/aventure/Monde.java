@@ -4,24 +4,33 @@
 
 package fr.insarouen.iti.prog.aventure;
 
-import java.util.Arrays;
+
+
+
+
+import fr.insarouen.iti.prog.aventure.elements.Entite;
+import fr.insarouen.iti.prog.aventure.elements.Executable;
+
 import java.util.Map;
 import java.util.HashMap;
 import java.lang.StringBuilder;
-import fr.insarouen.iti.prog.aventure.elements.Entite;
 import java.util.Collection;
 import java.util.Collections;
+import java.io.Serializable;
+import java.util.List;
+import java.util.ArrayList;
 
-import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 
 /**
  * Classe representant un Monde contenant des entites.
  */
 
-public class Monde {
+public class Monde implements Serializable {
+    /**Attribut nom du monde*/
     private String nom;
-    private Map<String,Entite> tabEntite;
-
+    /**Attribut tableau des entités qu'il contient*/
+    private Map<String,Entite> tabEntite = new HashMap<>();
+    
     //Constructeurs
     /**
      * Constructeur de la classe Monde.
@@ -31,7 +40,6 @@ public class Monde {
 
     public Monde(String nom){
         this.nom = nom; 
-        this.tabEntite = new HashMap<>(); 
     }
 
     //Méthodes
@@ -68,12 +76,21 @@ public class Monde {
     /**
      * Retourne la liste des entites presentes dans le monde.
      * 
-     * @return Un tableau contenant toutes les entites du monde.
+     * @return Une collcetion contenant toutes les entites du monde.
      */
 
     public Collection<Entite> getEntites(){
         /*return this.tabEntite.values().toArray(new Entite[0]);*/
         return Collections.unmodifiableCollection(this.tabEntite.values());
+    }
+
+    /**
+     * Retourne la liste des exécutables
+     * 
+     * @return Une collection contenant tous les executables.
+     */
+    public Collection<Executable> getExecutables(){
+        return this.getEntites().stream().filter(entite -> entite instanceof Executable).map(entite -> (Executable) entite).toList();
     }
     
     /**
@@ -82,6 +99,8 @@ public class Monde {
      * - si le nom de l'entité n'est pas déjà utilisé par une autre entité dans le même monde 
      * - si l'entité elle même n'est pas déjà dans un autre monde 
      * 
+     * @throws NomDEntiteDejaUtiliseDansLeMondeException si on essaie d'ajouter une entité dont le nom est déjà pris
+     * @throws EntiteDejaDansUnAutreMondeException si on essaie d'ajouter une entité qui est déjà dans un autre monde
      * @param entite L'entite a ajouter.
      */
 
@@ -115,7 +134,7 @@ public class Monde {
 
     /** 
      * Retourne une representation textuelle du monde et de ses entites (Redéfinition de la méthode toString de la super classe Oject).
-     * 
+     * @param prefixe La partie du nom qu'on garde, à laquelle on ajoutera un numéro
      * @return Une chaine de caracteres representant le monde.
      */
 
@@ -123,7 +142,11 @@ public class Monde {
         int nbre_alea=(int)(100*Math.random());
         String new_name=prefixe+nbre_alea;
         while (this.getEntite(new_name)!=null){
+            int nv_nbr = (int)(10000*Math.random());
+            if (nv_nbr != nbre_alea){
             nbre_alea=(int)(100*Math.random());
+                nbre_alea = nv_nbr;
+            }
             new_name=prefixe+nbre_alea;
         }
         return new_name;

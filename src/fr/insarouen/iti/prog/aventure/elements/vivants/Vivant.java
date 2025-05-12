@@ -1,5 +1,5 @@
 /**
- * La classe Vivant represente une entite qui possede des points de vie (PV) et des points de force (PF),
+ * La classe Vivant represente une entite qui possede des points de vie (pointsVie) et des points de force (pointsForce),
  * peut se deplacer entre les pieces et manipuler des objets.
  */
 package fr.insarouen.iti.prog.aventure.elements.vivants;
@@ -10,70 +10,102 @@ import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
 import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 import fr.insarouen.iti.prog.aventure.elements.Etat;
+import fr.insarouen.iti.prog.aventure.elements.Executable;
 
-import java.util.Arrays;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Collection;
 import java.util.Collections;
 
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
-import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteFermeException;
 import fr.insarouen.iti.prog.aventure.elements.structure.PorteInexistanteDansLaPieceException;
 import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
-import fr.insarouen.iti.prog.aventure.elements.vivants.ObjetNonPossedeParLeVivantException;
 import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 
-
-public  class Vivant extends Entite {
-    //Constructeur
-    private int PV;
-    private int PF;
+/**
+ * Classe Vivant. Permet de gérer un être vivant dans le jeu
+ */
+public abstract class Vivant extends Entite implements Executable{
+    /**les PV du vivant */
+    private int pointsVie;
+    /**les PF du vivant */
+    private int pointsForce;
+    /**la piece dans laquelle il se trouve */
     private Piece piece;
+    /** les objets qu'il possède */
     private Map<String,Objet> tabObjets = new HashMap<>();
+
+    //Constructeur
      /**
      * Constructeur de la classe Vivant.
      * @param nom Le nom du vivant.
      * @param monde Le monde dans lequel il existe.
-     * @param PV Les points de vie.
-     * @param PF Les points de force.
+     * @param pointsVie Les points de vie.
+     * @param pointsForce Les points de force.
      * @param piece La piece actuelle du vivant.
      * @param objets Les objets possedes par le vivant.
+     * @throws NomDEntiteDejaUtiliseDansLeMondeException si on essaie de créer une entié avec un nom déjà pris
      */
-    public Vivant(String nom, Monde monde, int PV, int PF, Piece piece, Objet ... objets ) throws VivantAbsentDeLaPieceException,NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Vivant(String nom, Monde monde, int pointsVie, int pointsForce, Piece piece, Objet ... objets ) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom, monde);
-        this.PV = PV; 
-        this.PF = PF;
+        this.pointsVie = pointsVie; 
+        this.pointsForce = pointsForce;
         for (Objet o : objets){
             this.tabObjets.put(o.getNom(),o);
         }
-        if (piece!=null){
-            piece.entrer(this);
-        }
+        this.setPiece(piece);
+        
     }
 
     /**
-     * Permet d'accéder en lecture au nombre de PV d'un vivant
-     * @return le nombre de PV du vivant
+     * Permet d'accéder en lecture au nombre de pointsVie d'un vivant
+     * @return le nombre de pointsVie du vivant
      */
-    public int getPV(){
-        return this.PV;
+    public int getPointVie(){
+        return this.pointsVie;
     }
 
     /**
-     * Permet d'accéder en écriture au nombre de PV d'un vivant
-     * @param i le futur nombre de PV du vivant
+     * Permet d'accéder en écriture au nombre de pointsVie d'un vivant
+     * @param i le futur nombre de pointsVie du vivant
      */
-    public void setPV(int i){
-        this.PV = i;
+    public void setPointVie(int i){
+        this.pointsVie = i;
     }
+
+    /**
+     * Permet d'accéder en lecture au nombre de pointsForce d'un vivant
+     * @return le nombre de pointsForce du vivant
+     */
+    public int getPointForce(){
+        return this.pointsForce;
+    }
+
+    /**
+     * Permet d'accéder en écriture au nombre de pointsForce d'un vivant
+     * @param i le futur nombre de pointsForce du vivant
+     */
+    public void setPointForce(int i){
+        this.pointsForce = i;
+    }
+
+    /**
+     * Permet de vérifier si un vivant est mort
+     * @return boolean si le vivant est mort
+     */
+    public boolean estMort(){
+        return this.getPointVie()<=0;
+    }
+
 
 
     /**
      * Permet au vivant de prendre un objet dans sa piece.
      * @param objet L'objet a prendre.
+     * @throws ObjetAbsentDeLaPieceException si on essaie de prendre un objet qui n'est pas dans la pièce où l'on se trouve
+     * @throws ObjetNonDeplacableException si on essaie de prendre un objet qui n'est pas déplaçable
      */
     public void prendre(Objet objet) throws ObjetAbsentDeLaPieceException,ObjetNonDeplacableException{
         this.prendre(objet.getNom());
@@ -83,6 +115,8 @@ public  class Vivant extends Entite {
     /**
      * Permet au vivant de prendre un objet par son nom.
      * @param nom Le nom de l'objet a prendre.
+     * @throws ObjetAbsentDeLaPieceException si on essaie de prendre un objet qui n'est pas dans la pièce où l'on se trouve
+     * @throws ObjetNonDeplacableException si on essaie de prendre un objet qui n'est pas déplaçable
      */
     public void prendre(String nom) throws ObjetAbsentDeLaPieceException,ObjetNonDeplacableException{
         this.tabObjets.put(nom,this.piece.retirer(nom));
@@ -91,6 +125,7 @@ public  class Vivant extends Entite {
      /**
      * Permet au vivant de deposer un objet dans sa piece.
      * @param nom Le nom de l'objet a deposer.
+     * @throws ObjetNonPossedeParLeVivantException si on essaie de deposer un objet que l'on ne possède pas
      */
     public void deposer(String nom) throws ObjetNonPossedeParLeVivantException{
         
@@ -115,6 +150,7 @@ public  class Vivant extends Entite {
     /**
      * Permet au vivant de deposer un objet dans sa piece.
      * @param objet L'objet a deposer.
+     * @throws ObjetNonPossedeParLeVivantException si on essaie de deposer un objet que l'on ne possède pas
      */
     public void deposer(Objet objet) throws ObjetNonPossedeParLeVivantException{
         this.deposer(objet.getNom());
@@ -130,6 +166,8 @@ public  class Vivant extends Entite {
         return Collections.unmodifiableCollection(this.tabObjets.values());
     }
 
+
+    
 
     /**
      * Retourne un objet possede par le vivant en fonction de son nom.
@@ -172,11 +210,20 @@ public  class Vivant extends Entite {
         return this.getObjet(nom) != null;
     }
 
+    /**
+     * Permet d'acceder en lecture à la pièce d'un vivant
+     * @return la pièce dans laquelle se trouve le vivant
+     */
     public Piece getPiece(){
         return this.piece;
     }
     
-    public void setPiece(Piece piece) throws VivantAbsentDeLaPieceException{
+    /**
+     * Permet d'acceder en écriture à la pièce d'un vivant
+     * @param piece la pièce dans laquelle va le vivant
+     */
+    public void setPiece(Piece piece){
+    
         if (piece!=null){
             piece.entrer(this);
         }
@@ -194,7 +241,13 @@ public  class Vivant extends Entite {
         this.piece=piece;
     }
 
-    public void franchir(Porte porte) throws VivantAbsentDeLaPieceException,PorteFermeException,PorteInexistanteDansLaPieceException{
+    /**
+     * Permet à un vivant de franchir une porte 
+     * @param porte La porte qui doit être franchie
+     * @throws PorteInexistanteDansLaPieceException si un vivant essaie de franchir une porte qui n'est pas dans la pièce où il se trouve
+     * @throws PorteFermeException si un vivant essaie de frnachir une porte fermée
+     */
+    public void franchir(Porte porte) throws PorteFermeException,PorteInexistanteDansLaPieceException{
         if (!(this.getPiece().aLaPorte(porte))){
             throw new PorteInexistanteDansLaPieceException(String.format("La porte %s n'existe pas dans la pièce %s",porte.getNom(),this.getPiece().getNom()));
         }
@@ -205,7 +258,13 @@ public  class Vivant extends Entite {
         PieceAFranchir.entrer(this);
     }
 
-    public void franchir(String nom) throws VivantAbsentDeLaPieceException,PorteFermeException,PorteInexistanteDansLaPieceException{
+    /**
+     * Permet à un vivant de franchir une porte à partir de son nom
+     * @param nom Le nom de la porte qui doit être franchie
+     * @throws PorteInexistanteDansLaPieceException si un vivant essaie de franchir une porte qui n'est pas dans la pièce où il se trouve
+     * @throws PorteFermeException si un vivant essaie de frnachir une porte fermée
+     */
+    public void franchir(String nom) throws PorteFermeException,PorteInexistanteDansLaPieceException{
         this.franchir(this.getPiece().getPorte(nom));
     }
     
@@ -217,15 +276,17 @@ public  class Vivant extends Entite {
         
         StringBuilder resultat = new StringBuilder("Nom du joueur : ");
         resultat.append(this.getNom());
-        resultat.append("\nPièce : "); 
-        resultat.append(this.piece.getNom());
-        resultat.append("\nObjets : ");
+        resultat.append(String.format("\nPointsDeVie : %s \nPointsDeForce : %s\n", this.getPointVie(), this.getPointForce()));
+        resultat.append(this.getPiece());
+        resultat.append(String.format("\nObjets de %s : ",this.getNom()));
         Objet[] listeObjets=this.tabObjets.values().toArray(new Objet[0]);
 		for (int i=0;i<this.tabObjets.size();i++){
             System.out.println(listeObjets[i]);
 			resultat.append(listeObjets[i].getNom());
             resultat.append("\n");
 		}
+
+        resultat.append(String.format("Les portes de la pièece  : ",this.getPiece().getPortes()));
         return resultat.toString();
     }
 }

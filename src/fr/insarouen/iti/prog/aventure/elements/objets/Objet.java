@@ -24,9 +24,10 @@ public abstract class Objet extends Entite{
      * 
      * @param nom Le nom de l'objet.
      * @param monde Le monde auquel appartient l'objet.
+     * @throws NomDEntiteDejaUtiliseDansLeMondeException nom déjà pris 
      */
 
-    public Objet (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Objet (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom, monde);
     }
 
@@ -34,7 +35,6 @@ public abstract class Objet extends Entite{
 
     /**
      * Methode abstraite definissant si l'objet est deplacable ou non.
-     * 
      * @return true si l'objet est deplacable, false sinon.
      */
 
@@ -42,7 +42,6 @@ public abstract class Objet extends Entite{
 
     /**
      * Retourne une representation textuelle de l'objet(Redéfinition de la méthode toString de la super classe Object).
-     * 
      * @return Une chaine de caracteres representant l'objet.
      */
 

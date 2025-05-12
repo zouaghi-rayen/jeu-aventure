@@ -3,9 +3,7 @@
  */
 package fr.insarouen.iti.prog.aventure.elements.objets ;
 
-import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.Monde;
-import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.*;
 
@@ -21,6 +19,8 @@ public class PiedDeBiche extends Objet{
      * 
      * @param nom   Le nom du PiedDeBiche.
      * @param monde Le monde dans lequel se trouve le PiedDeBiche.
+     * @throws NomDEntiteDejaUtiliseDansLeMondeException si on essaie de créer une entité avec un nom déjà pris 
+     * @throws EntiteDejaDansUnAutreMondeException on veut créer une entité qui est déjà présente dans un autre monde
      */
     public PiedDeBiche (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
         super(nom, monde);

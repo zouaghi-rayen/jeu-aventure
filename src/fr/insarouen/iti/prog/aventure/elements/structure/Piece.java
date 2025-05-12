@@ -1,31 +1,26 @@
-/**
- * La classe Piece represente un element structurel du monde du jeu
- * ou des objets et des vivants peuvent se trouver.
- */
 package fr.insarouen.iti.prog.aventure.elements.structure ;
 import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
-import fr.insarouen.iti.prog.aventure.elements.Entite;
 import fr.insarouen.iti.prog.aventure.Monde;
 import fr.insarouen.iti.prog.aventure.elements.vivants.Vivant;
-import fr.insarouen.iti.prog.aventure.elements.structure.Porte;
 
-import java.util.Arrays;
 import java.util.Map;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Collection;
 import java.util.Collections;
 
 import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 import fr.insarouen.iti.prog.aventure.elements.objets.ObjetNonDeplacableException;
-import fr.insarouen.iti.prog.aventure.elements.structure.ObjetAbsentDeLaPieceException;
-import fr.insarouen.iti.prog.aventure.EntiteDejaDansUnAutreMondeException;
-import fr.insarouen.iti.prog.aventure.elements.structure.VivantAbsentDeLaPieceException;
 
+/**
+ * La classe Piece represente un element structurel du monde du jeu
+ * ou des objets et des vivants peuvent se trouver.
+ */
 public class Piece extends ElementStructurel {
-
+    /**le tableau des objets de la pièce */
     private Map <String,Objet> tabObjets= new HashMap<>();
+    /**le tableau des vivants de la pièce */
     private Map <String,Vivant> tabVivants = new HashMap<>();
+    /**le tableau des portes de la pièce */
     private Map<String,Porte> tabPortes = new HashMap<>();
 
     //Constructeur
@@ -33,8 +28,9 @@ public class Piece extends ElementStructurel {
      * Constructeur de la classe Piece.
      * @param nom Le nom de la piece.
      * @param monde Le monde dans lequel la piece existe.
+     * @throws NomDEntiteDejaUtiliseDansLeMondeException si on essaie de créer une entité avec un nom déjà utilisé
      */
-    public Piece (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException{
+    public Piece (String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException{
         super(nom, monde);
     }
 
@@ -91,6 +87,8 @@ public void deposer(Objet objet) {
      * Retire un objet de la piece.
      * @param objet L'objet a retirer.
      * @return L'objet retire.
+     * @throws ObjetAbsentDeLaPieceException si on essaie de retirer de la pièce un objet qui n'y est pas
+     * @throws ObjetNonDeplacableException si on essaie de retirer un objet qui est non déplaçable
      */
     public Objet retirer(Objet objet) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException{
         return this.retirer(objet.getNom());
@@ -100,6 +98,8 @@ public void deposer(Objet objet) {
      * Retire un objet de la piece par son nom.
      * @param nom Le nom de l'objet a retirer.
      * @return L'objet retire, ou null s'il n'est pas present.
+     * @throws ObjetNonDeplacableException si on essaie de retirer un objet qui est non déplaçable
+     * @throws ObjetAbsentDeLaPieceException si on essaie de retirer de la pièce un objet qui n'y est pas
      */
 
 public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonDeplacableException {
@@ -201,7 +201,7 @@ public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonD
      * Fait entrer un vivant dans la piece.
      * @param vivant Le vivant a faire entrer.
      */
-    public void entrer ( Vivant vivant) throws VivantAbsentDeLaPieceException{
+    public void entrer ( Vivant vivant) {
         if (!this.contientVivant(vivant)){
             if (vivant.getPiece()!=null){
                 try {
@@ -220,6 +220,7 @@ public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonD
      * Fait sortir un vivant de la piece.
      * @param vivant Le vivant a sortir.
      * @return Le vivant sorti.
+     * @throws VivantAbsentDeLaPieceException si on essaie de faire sortir un vivant d'une pièce alors qu'il n'est pas dedans 
      */
     public Vivant sortir (Vivant vivant) throws VivantAbsentDeLaPieceException{
         return this.sortir(vivant.getNom());
@@ -229,6 +230,7 @@ public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonD
      * Fait sortir un vivant de la piece par son nom.
      * @param nom Le nom du vivant.
      * @return Le vivant sorti, ou null s'il n'est pas present.
+     * @throws VivantAbsentDeLaPieceException si on essaie de faire sortir un vivant d'une pièce alors qu'il n'est pas dedans 
      */
     public Vivant sortir (String nom) throws VivantAbsentDeLaPieceException{
         Vivant v= this.tabVivants.remove(nom);
@@ -249,6 +251,7 @@ public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonD
     /**
      * Teste si une pièce possède une porte  
      * @param porte la porte qu'on cherche
+     * @return Si la pièce possède la porte ou non
      */
     public boolean aLaPorte(Porte porte){
         return this.tabPortes.containsValue(porte);
@@ -257,6 +260,7 @@ public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonD
     /**
      * Teste si une pièce possède une porte  
      * @param nom le nom de la porte qu'on cherche
+     * @return Si la pièce possède la porte ou non
      */
     public boolean aLaPorte(String nom){
         return this.tabPortes.containsKey(nom);
@@ -270,6 +274,11 @@ public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonD
         return Collections.unmodifiableCollection(this.tabPortes.values());
     }
 
+    /**
+     * Permet d'obtenir une porte à partir de son nom
+     * @param nom le nom de la porte qu'on cherche
+     * @return la porte recherchée
+     */
     public Porte getPorte(String nom){
         return this.tabPortes.get(nom);
     }
@@ -281,7 +290,7 @@ public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonD
         
         StringBuilder resultat = new StringBuilder("Nom de la pièce : ");
         resultat.append(super.getNom());
-        resultat.append("\nObjets : ");
+        resultat.append(String.format("\nObjets de la pièce %s: ", this.getNom()));
         if (!(this.tabObjets == null)){
             Objet[] listeObjets=this.getObjets().toArray(new Objet[0]);
             for (int i=0;i<this.tabObjets.size();i++){
@@ -293,7 +302,7 @@ public Objet retirer(String nom) throws ObjetAbsentDeLaPieceException, ObjetNonD
         } 
 
         if (!(tabVivants == null)){
-            resultat.append("\nVivants : ");
+            resultat.append(String.format("\nVivants de la pièce %s: ",this.getNom()));
 
             Vivant [] listeVivants=this.getVivants().toArray(new Vivant[0]);
             for (int i=0;i<this.tabVivants.size();i++){

@@ -1,9 +1,9 @@
+package fr.insarouen.iti.prog.aventure.elements;
 /**
  * Enumeration representant les differents etats d'un élément.
  */
-package fr.insarouen.iti.prog.aventure.elements;
-
-public enum Etat{/**
+public enum Etat{
+    /**
      * Indique que l'élément est en fermé.
      */FERME,
 

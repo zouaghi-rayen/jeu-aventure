@@ -1,14 +1,15 @@
 /**
- * Exception à lever si un vivant essaie d'utiliser un objet qu'il ne possède pas 
+ * Exception générale à lever en cas de commande non disponible pour le vivant
  */
 
 package fr.insarouen.iti.prog.aventure.elements.vivants;
+import fr.insarouen.iti.prog.aventure.elements.vivants.VivantException;
 
 /**
- * Classe d'exception en cas d'objet non possédé par le vivant, qui hérite de VivantException
+ * Classe d'exception en cas de problème de vivant, qui herite de ITAventureException
  */
 
-public class ObjetNonPossedeParLeVivantException extends VivantException{
+public class CommandeImpossiblePourLeVivantException extends VivantException{
     
     //Méthodes
 
@@ -18,7 +19,7 @@ public class ObjetNonPossedeParLeVivantException extends VivantException{
      * @param message Le message d'exception à lever
      */
 
-    public ObjetNonPossedeParLeVivantException(String message) {
+    public CommandeImpossiblePourLeVivantException(String message){
         super(message);
     }
 
@@ -29,7 +30,7 @@ public class ObjetNonPossedeParLeVivantException extends VivantException{
      * @param cause La potentielle cause de l'exception
      */
     
-    public ObjetNonPossedeParLeVivantException(String message, Throwable cause){
+    public CommandeImpossiblePourLeVivantException(String message, Throwable cause){
         super(message,cause);
     }
 }
