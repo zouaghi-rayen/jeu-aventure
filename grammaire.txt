@@ -1,6 +1,7 @@
 <element> = <ens-lettres>'='<type>'('<parametres>')';
 <type> = 'monde'|'porte'|'piece'|'cle'|'humain'|'pied_de_biche'|'serrure'|'monstre'|'cdf_vivant_dans_piece'|'cdf_vivant_possede'|'cdf_conjonction'
-<parametres> = (<constantes>|<ens-lettres>)|(<constantes>|<ens-lettres>','<parametres>)
+//<parametres> = (<constantes>|<ens-lettres>)|(<constantes>|<ens-lettres>','<parametres>)
+<parametres> = <constante>|<ens-lettres>(','(<constantes>|<ens-lettres>))*
 <constante> = <etat>|<chaine>|<naturel>
 <etat> = "SUCCES"|"ENCOURS"|"ECHEC"
 <naturel> = 0|([1-9][0-9]*)
