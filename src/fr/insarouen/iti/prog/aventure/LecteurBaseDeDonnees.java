@@ -22,6 +22,7 @@ public class LecteurBaseDeDonnees extends BaseDeDonnees
     private static Map<String,String> correspondanceTablesBDDClassesJava ;
 
     private Monde monde;
+    
     public LecteurBaseDeDonnees(String url, String utilisateur, String motDePasse) throws SQLException
     {
         super(url,utilisateur,motDePasse);
