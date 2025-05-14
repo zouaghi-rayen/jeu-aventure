@@ -35,7 +35,7 @@ public class LecteurBaseDeDonnees extends BaseDeDonnees
     }
 
 
-    public ArrayList<Object> lireObjets(String nomDeLaTable) throws SQLException
+    public ArrayList<Object> lireObjets(String nomDeLaTable) throws SQLException, ObjetAbsentDeLaPieceException, ObjetNonDeplacableException, NomDEntiteDejaUtiliseDansLeMondeException,EntiteDejaDansUnAutreMondeException
     {
         StringBuilder query = new StringBuilder();
         query.append(String.format("SELECT * FROM %s;",nomDeLaTable));
@@ -47,6 +47,7 @@ public class LecteurBaseDeDonnees extends BaseDeDonnees
         String nom, nom_piece, nom_monde;
 
         ArrayList<Object> resultat = new ArrayList<Object>();
+
         while (table.next())
         {
             switch (nomDeLaTable)
@@ -55,20 +56,22 @@ public class LecteurBaseDeDonnees extends BaseDeDonnees
                     nom = table.getString("nom");
                     Monde monde = new Monde(nom);
                     resultat.add(monde);
+                    break;
                     
                 
                 case "PIECE":
                     nom = table.getString("nom");
                     nom_monde = table.getString("nom_monde");
-                    Piece piece = new Piece(nom,this.monde);
-                    resultat.add(piece);
+                    resultat.add(nom);
+                    break;
 
                 case "PORTE":
                     nom = table.getString("nom");
-                    Etat etat = (Etat)table.getString("etat");
+                    String etat = table.getString("etat");
                     nom_monde = table.getString("nom_monde");
-                    Porte porte = new Porte(nom,etat,nom_monde);
+                    String[] porte = {nom,etat};
                     resultat.add(porte);
+                    break;
 
                 case "JOUEURHUMAIN":
                     nom = table.getString("nom");
@@ -76,8 +79,10 @@ public class LecteurBaseDeDonnees extends BaseDeDonnees
                     int pointsForce = table.getInt("pointsdeforce");
                     nom_piece = table.getString("nom_piece");
                     nom_monde = table.getString("nom_monde");
-                    JoueurHumain joueur = new JoueurHumain(nom,monde,pointsVie,pointsForce,nom_piece);
+                    Piece piecehumain = (Piece)this.monde.getEntite(nom_piece);
+                    JoueurHumain joueur = new JoueurHumain(nom,this.monde,pointsVie,pointsForce,piecehumain);
                     resultat.add(joueur);
+                    break;
                 
                 case "PIED_DE_BICHE":
                     nom = table.getString("nom");
@@ -85,40 +90,116 @@ public class LecteurBaseDeDonnees extends BaseDeDonnees
                     nom_piece = table.getString("nom_piece"); 
                     PiedDeBiche pdb = new PiedDeBiche(nom, this.monde);
                     resultat.add(pdb);
+                    break;
+
+                case "JOUEUR_POSSEDE_PIED_DE_BICHE":
+                    String nom_joueur = table.getString("nom_joueur");  
+                    String nom_pdb = table.getString("nom_pdb");
+                    String[] res = {nom_joueur,nom_pdb};
+                    resultat.add(res);
+                    break;
                 
+                case "PIECE_POSSEDE_PORTE":
+                    String nom_piece1 = table.getString("nom_piece1");  
+                    String nom_piece2 = table.getString("nom_piece2");  
+                    String nom_porte = table.getString("nom_porte");
+                    String[] resppp = {nom_piece1,nom_piece2,nom_porte};
+                    resultat.add(resppp);
+                    break;
+
+                case "PIECE_CONTIENT_PDB":
+                    String nom_piece_pdb = table.getString("nom_piece");  
+                    String nom_pdb_piece = table.getString("nom_pdb");
+                    String[] rescpdb = {nom_piece_pdb,nom_pdb_piece};
+                    resultat.add(rescpdb);
+                    break;
+
             }
         }
         return resultat;
     }
 
-    public Monde getMonde() throws SQLException
+    public Monde getMonde() throws SQLException, ObjetAbsentDeLaPieceException, ObjetNonDeplacableException, NomDEntiteDejaUtiliseDansLeMondeException,EntiteDejaDansUnAutreMondeException
     {   
+        // Monde
         Monde monde = (Monde)(lireObjets("MONDE").get(0));
         this.monde = monde;
 
-
+        // Pieces
         ArrayList<Object> piecesObj = lireObjets("PIECE");
         for (Object piece : piecesObj){
-            monde.ajouter((Piece)piece);
-
+            String nompiece = (String)piece;
+            Piece piecemonde = new Piece(nompiece,this.monde);
         }
 
+        // Portes
         ArrayList<Object> portesObj = lireObjets("PORTE");
-        for (Object porte : piecesObj){
-            monde.ajouter((Porte)porte);
+        HashMap<String,Etat> lesPortes = new HashMap<String,Etat>();
+        for (Object porte : portesObj){
+            String[] portestr = (String[])porte;
+            String etatswitch = portestr[1];
+            Etat etatporte = Etat.FERME;
+            switch (etatswitch.toUpperCase()){
+                        case "FERME":  
+                            etatporte = Etat.FERME;
+                        case "OUVERT":
+                            etatporte = Etat.OUVERT;
+                        case "VERROUILLE":
+                            etatporte = Etat.VERROUILLE;
+                        case "DEVERROUILLE":
+                            etatporte = Etat.DEVERROUILLE;
+                    }
+            lesPortes.put(portestr[0],etatporte);
         }
 
+        // Joueurs Humain
         ArrayList<Object> joueursObj = lireObjets("JOUEURHUMAIN");
+        /*
         for (Object joueur : joueursObj){
             monde.ajouter((JoueurHumain)joueur);
-        }
+        }*/
 
+        // Pieds de Biche
         ArrayList<Object> pdbObj = lireObjets("PIED_DE_BICHE");
+        /*
         for (Object pdb : pdbObj){
             monde.ajouter((PiedDeBiche)pdb);
+        }*/
+
+        // Liaison Piece Porte
+        ArrayList<Object> piecePossedePortes = lireObjets("PIECE_POSSEDE_PORTE");
+        for (Object piecePorte : piecePossedePortes){
+            String[] piecePortestr = (String[])piecePorte;
+            String nomPiece1 = piecePortestr[0];
+            String nomPiece2 = piecePortestr[1];
+            String nomPorte = piecePortestr[2];
+            Piece piece1 = (Piece)this.monde.getEntite(nomPiece1);
+            Piece piece2 = (Piece)this.monde.getEntite(nomPiece2);
+            Etat etatPorte = lesPortes.get(nomPorte); // Voir pour un setEtat
+            Porte vraiePorte = new Porte(nomPorte,this.monde,piece1,piece2);
+            monde.ajouter(vraiePorte);
+
+        }
+        // Liaison piece pdb
+        ArrayList<Object> pieceContientPDB = lireObjets("PIECE_CONTIENT_PDB");
+        for (Object piecePDB : pieceContientPDB){
+            String[] piecePDBstr = (String[])piecePDB;
+            String nomPiece = piecePDBstr[0];
+            String nomPDB = piecePDBstr[1];
+            Piece piece = (Piece)this.monde.getEntite(nomPiece);
+            PiedDeBiche pdb = (PiedDeBiche)this.monde.getEntite(nomPDB);
+            piece.deposer(pdb);
         }
 
-
+        // Liaison joueur pdb
+        ArrayList<Object> jPpdbs = lireObjets("JOUEUR_POSSEDE_PIED_DE_BICHE");
+        for (Object jPpdb : jPpdbs){
+            String[] jPpdbstr = (String[])jPpdb;
+            String nomJoueur = jPpdbstr[0];
+            String nomPdb = jPpdbstr[1];
+            JoueurHumain joueur = (JoueurHumain)this.monde.getEntite(nomJoueur);
+            joueur.prendre(nomPdb);
+        }
 
         return monde;
     }

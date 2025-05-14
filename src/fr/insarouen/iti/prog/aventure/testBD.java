@@ -1,14 +1,33 @@
 package fr.insarouen.iti.prog.aventure;
 import java.sql.SQLException;
+import fr.insarouen.iti.prog.aventure.elements.vivants.JoueurHumain;
+import fr.insarouen.iti.prog.aventure.elements.structure.Piece;
+import fr.insarouen.iti.prog.aventure.elements.objets.PiedDeBiche;
 
 public class testBD{
     private BaseDeDonnees BD;
     public testBD(BaseDeDonnees BD){
         this.BD = BD;
     }
-    public static void main(String[] args) throws SQLException{
+
+
+    public static void main(String[] args) throws Exception{
+
         EnregistreurBaseDeDonnees enr = new EnregistreurBaseDeDonnees("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt9","grtt9","grtt9");
+        LecteurBaseDeDonnees lbd = new LecteurBaseDeDonnees("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt9","grtt9","grtt9");
+
         Monde monde = new Monde("ROUEN");
-        enr.ecrireDansLaBDD(monde);
+        Piece salledebain = new Piece("Salle de Bain",monde);
+        PiedDeBiche pieddebiche = new PiedDeBiche("le pied", monde);
+        salledebain.deposer(pieddebiche);
+        JoueurHumain rayen = new JoueurHumain("Rayen",monde,500,50,salledebain,pieddebiche);
+        enr.enregistrerPartie(monde);
+        System.out.println("Partie Enregistrée");
+        System.out.println(monde.toString());
+
+        Monde nouveaumonde = lbd.getMonde();
+        System.out.println("Partie Chargée");
+        System.out.println(nouveaumonde.toString());
+
     }
 }
