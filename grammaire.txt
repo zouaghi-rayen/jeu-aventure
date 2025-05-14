@@ -1,12 +1,15 @@
-<element> = <ens-lettres>'='<type>'('<parametres>')';
-<type> = 'monde'|'porte'|'piece'|'cle'|'humain'|'pied_de_biche'|'serrure'|'monstre'|'cdf_vivant_dans_piece'|'cdf_vivant_possede'|'cdf_conjonction'
-//<parametres> = (<constantes>|<ens-lettres>)|(<constantes>|<ens-lettres>','<parametres>)
-<parametres> = <constante>|<ens-lettres>(','(<constantes>|<ens-lettres>))*
-<constante> = <etat>|<chaine>|<naturel>
-<etat> = "SUCCES"|"ENCOURS"|"ECHEC"
+<lettre_min> = ['a'-'z']
+<lettre_maj> = ['A'-'Z']
+<caractere> = <lettre_min> | <lettre_maj> | ['0'-'9', '_']
+<fonction> = 'monde'|'porte'|'piece'|'cle'|'humain'|'pied_de_biche'|'serrure'|'monstre'|'cdf_vivant_dans_piece'|'cdf_vivant_possede'|'cdf_conjonction'
+<etat> = 'SUCCES'|'ENCOURS'|'ECHEC'
 <naturel> = 0|([1-9][0-9]*)
-<chaine> = '"' <ens-lettres> '"'
-⟨ens-lettres⟩ : := ⟨ens-lettres⟩ ⟨element-ens-lettres⟩ | ⟨element-ens-lettres⟩
-⟨element-ens-lettre⟩ : := ⟨lettre⟩ | ⟨lettre⟩ ‘-’ ⟨lettre⟩
-⟨lettre⟩ : := caracteres-alphanumériques | ‘\’ caracteres-echapes
+<identifiant> = <lettre_min>(<caractere>)*
+<chaine> = '"' <identifiant> '"'
 
+<configuration> = (<affectation>)*;
+<affectation> = <identifiant>'='<appel_fonction>;
+<appel_fonction> = <fonction>'(' <parametres> ')';
+<parametres> = <parametre> (',' <parametre>)*
+<parametre> = <constantes>|<identifiant>|<appel_fonction>
+<constante> = <etat>|<chaine>|<naturel>

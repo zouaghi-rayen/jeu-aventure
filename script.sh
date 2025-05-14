@@ -1,5 +1,7 @@
 #! /bin/bash
-javac -classpath ./classes:/usr/share/java/postgresql-42.3.3.jar -sourcepath ./src -d ./classes $(find src -name *.java) 
+#javac -classpath ./classes:/usr/share/java/postgresql-42.3.3.jar -sourcepath ./src -d ./classes $(find src -name *.java ) 
+javac -classpath ./classes:/usr/share/java/postgresql-42.3.3.jar -sourcepath ./src -d ./classes src/fr/insarouen/iti/prog/aventure/EnregistreurBaseDeDonnees.java
+javac -classpath ./classes:/usr/share/java/postgresql-42.3.3.jar -sourcepath ./src -d ./classes src/fr/insarouen/iti/prog/aventure/testBD.java
 java -classpath classes:/usr/share/java/postgresql-42.3.3.jar fr.insarouen.iti.prog.aventure.testBD 
 #javac -classpath /usr/share/java/junit4.jar:./classes:./classestest:/usr/share/java/hamcrest-core.jar:/usr/share/java/hamcrest-all.jar -sourcepath ./srctest -d ./classes $(find srctest -name *.java)
 #java -classpath classes:classestest:/usr/share/java/junit4.jar org.junit.runner.JUnitCore fr.insarouen.iti.prog.aventure.elements.TestEntite 
