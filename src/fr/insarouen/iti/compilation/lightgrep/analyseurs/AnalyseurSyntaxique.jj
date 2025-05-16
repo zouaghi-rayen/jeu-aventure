@@ -1,0 +1,225 @@
+options {
+  LOOKAHEAD = 1;
+  CHOICE_AMBIGUITY_CHECK = 2;
+  OTHER_AMBIGUITY_CHECK = 1;
+  STATIC = false;
+  DEBUG_PARSER = false;
+  DEBUG_LOOKAHEAD = false;
+  DEBUG_TOKEN_MANAGER = false;
+  ERROR_REPORTING = true;
+  JAVA_UNICODE_ESCAPE = false;
+  UNICODE_INPUT = false;
+  IGNORE_CASE = true;
+  USER_TOKEN_MANAGER = false;
+  USER_CHAR_STREAM = false;
+  BUILD_PARSER = true;
+  BUILD_TOKEN_MANAGER = true;
+  SANITY_CHECK = true;
+  FORCE_LA_CHECK = false;
+}
+
+PARSER_BEGIN(AnalyseurSyntaxique)
+package fr.insarouen.iti.compilation.lightgrep.analyseurs;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
+
+import fr.insarouen.iti.compilation.lightgrep.automate.Lettre;
+import fr.insarouen.iti.compilation.lightgrep.automate.LettreException;
+import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.ExpressionRationnelle;
+import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.ExpressionRationnelleElementaire;
+import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.ZeroAN;
+import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.ZeroOuUn;
+import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.UnAN;
+import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.Concatenation;
+import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.Union;
+
+
+public class AnalyseurSyntaxique {
+}
+
+PARSER_END(AnalyseurSyntaxique)
+
+SKIP : {
+  " "
+  | "\t"
+}
+
+TOKEN : {
+    <LETTRE_MIN:["a"-"z"]>
+    | <LETTRE_MAJ:["A"-"Z"]>
+    | <CARACTERE: <LETTRE_MIN>|<LETTRE_MAJ> | ["0"-"9", "_"]>
+    | <FONCTION:"monde"|"porte"|"piece"|"cle"|"humain"|"pied_de_biche"|"serrure"|"monstre"|"cdf_vivant_dans_piece"|"cdf_vivant_possede"|"cdf_conjonction">
+    | <ETAT:"SUCCES"|"ENCOURS"|"ECHEC">
+    | <NATUREL : "0" | (["1"-"9"]["0"-"9"]*)>
+    | <IDENTIFIANT: <LETTRE_MIN> (<CARACTERE>)*>
+    | <CHAINE : <GUILLEMET> <IDENTIFIANT> <GUILLEMET>>
+    | <OU:"|">
+    | <PARAG:"(">
+    | <PARAD:")">
+    | <ZERO_N:"*">
+    | <EGAL : "=">
+    | <GUILLEMET : "\"">
+}
+
+
+Configuration 
+
+
+
+
+
+
+
+
+ExpressionRationnelle expressionRationnelle() throws LettreException :
+// @u:start expressionRationnelle
+
+{
+  ExpressionRationnelle res, op, erc;
+  Set<ExpressionRationnelle> set = new HashSet();
+}
+{
+  erc = expressionsRationnellesConcatenees()
+  (
+    <OU> op = expressionsRationnellesConcatenees() {  
+      set.add(op);
+    }
+  )* 
+  {
+    set.add(erc);
+    res = new Union(set);
+  }
+  {return res;} 
+}
+
+// @u:end expressionRationnelle
+
+
+ 
+ExpressionRationnelle expressionsRationnellesConcatenees()  throws LettreException :
+// @u:start expressionRationnellesConcatenees
+
+{
+  ExpressionRationnelle res, suite, erb;
+  List list = new ArrayList();
+}
+
+{
+  erb = expressionRationnelleBasique()
+  
+  (
+    suite = expressionRationnelleBasique(){
+      list.add(suite);
+    }
+  )*{
+    list.addFirst(erb);
+    res = new Concatenation(list);
+  }
+{return res;}
+}
+
+// @u:end expressionRationnellesConcatenees
+
+
+ExpressionRationnelle expressionRationnelleBasique() throws LettreException :
+// @u:start expressionRationnelleBasique
+
+{
+  ExpressionRationnelle res;
+}
+
+{
+  res = expressionRationnelleElementaire()
+  (
+  <ZERO_N> {res = new ZeroAN(res);}
+  | <ZERO_UN> {res = new ZeroOuUn(res);}
+  | <UN_N> {res = new UnAN(res);}
+  )?{}
+  {return res;} 
+}
+
+// @u:end expressionRationnelleBasique
+
+
+ExpressionRationnelle expressionRationnelleElementaire() throws LettreException :
+// @u:start expressionRationnelleElementaire
+
+{
+  ExpressionRationnelle res, exp; 
+  Lettre l;
+  Set<Lettre> el;
+}
+{
+  (<PARAG> exp = expressionRationnelle() <PARAD> {res = exp;}
+  | l = lettre() {res = new ExpressionRationnelleElementaire(l) ;}
+  | <JOKER>  {res = new ExpressionRationnelleElementaire(Lettre.toutesLesLettresPossibles());} 
+  | <CROCHETG> (
+    el = ensembleDeLettres() <CROCHETD> {
+      res = new ExpressionRationnelleElementaire(el);  
+    } 
+
+    | <CIRCONFLEXE> el = ensembleDeLettres() <CROCHETD> {
+        res = new ExpressionRationnelleElementaire(Lettre.lettresComplementaires(el));   
+      } 
+  ))
+  {return res;} 
+}
+
+// @u:end expressionRationnelleElementaire
+
+
+Set<Lettre> ensembleDeLettres() throws LettreException :
+// @u:start ensembleDeLettres
+
+{
+  Set<Lettre> res = new HashSet<>(), suite, eel;
+}
+
+{
+  eel = elementsEnsembleDeLettres() 
+  (
+    suite = elementsEnsembleDeLettres(){
+      res.addAll(suite);
+    }
+  )*
+  {res.addAll(eel);}
+  {return res;}
+}
+
+// @u:end ensembleDeLettres
+
+
+Set<Lettre> elementsEnsembleDeLettres() throws LettreException :
+// @u:start elementsEnsembleDeLettres
+
+{ 
+  Set<Lettre> res = new HashSet<>();
+  Lettre l, l2;
+}
+  
+{ l = lettre() { res.add(l);}
+  (
+    <TIRET> l2 = lettre() {res.addAll(Lettre.toutesLesLettresComprisesEntre(l, l2));}
+  )?
+  {return res;}
+}
+
+// @u:end elementsEnsembleDeLettres
+
+Lettre lettre() :
+// @u:start lettre
+
+{
+  Token t;
+  Lettre res;
+}
+
+{ 
+  t = <CARACTERE>{ return new Lettre(t.image.charAt(0)); }
+  | t = <CARACTERE_ECHAPE>{ return new Lettre(t.image.charAt(1)); }
+}
+
+// @u:end lettre

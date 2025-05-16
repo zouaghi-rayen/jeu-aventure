@@ -1,0 +1,1 @@
+java -classpath ./classes fr.insarouen.iti.prog.aventure.testBD
