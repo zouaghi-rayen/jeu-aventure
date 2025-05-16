@@ -12,7 +12,9 @@ import fr.insarouen.iti.prog.aventure.elements.objets.Objet;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFinVivantDansPiece;
 import fr.insarouen.iti.prog.aventure.conditions.ConditionDeFin;
 import fr.insarouen.iti.prog.aventure.EtatDuJeu;
-
+import fr.insarouen.iti.prog.aventure.AbstractFactory;
+import fr.insarouen.iti.prog.aventure.ITIAventureFactory;
+import fr.insarouen.iti.prog.aventure.spaceopera.ITISpaceOperaFactory;
 import java.util.Scanner;
 import java.io.Reader;
 import java.io.IOException;
@@ -38,34 +40,110 @@ public class LecteurDescription implements Lecteur{
      * @throws IOException si pb d'entrée sortie
      * @param reader Le Reader qui contient les informations de la partie à créer
      */
-    public LecteurDescription(Reader reader) throws NomDEntiteDejaUtiliseDansLeMondeException, IOException{
+    public LecteurDescription(Reader reader) throws NomDEntiteDejaUtiliseDansLeMondeException, IOException,Exception{
         Scanner scanner=new Scanner(reader);
-        if (!scanner.next().equals("Monde")){
-            System.out.println("DOIT ETRE MONDE");
+
+        String nomDuJeu = scanner.next();
+
+        if (!(nomDuJeu.equals("ITISpaceOpera") || nomDuJeu.equals("ITIAventure")))
+        {
+            scanner.close();
+            throw new Exception("Doit etre soit ITIAventure ou ITISpaceOpera");
+        }
+        
+        AbstractFactory af = null;
+
+        switch (nomDuJeu)
+        {
+            case "ITISpaceOpera" :
+                af = new ITISpaceOperaFactory();
+                break;
+            case "ITIAventure" :
+                af = new ITIAventureFactory();
+        }
+        scanner.nextLine();
+        if(af != null)
+        {
+            if (!scanner.next().equals("Monde"))
+            {
+                System.out.println("Doit etre monde");
+                scanner.close();
+            }
+
+            this.monde = af.creerMonde(scanner.next());
+
+            scanner.nextLine();
+            while (scanner.hasNextLine()){
+                String premier_mot=scanner.next();
+                switch (premier_mot){
+                    case "Piece":
+                        af.creerPiece(scanner.next(), monde);
+
+                        break;
+                        
+                    case "PorteSerrure":
+                        Serrure serrure = af.creerSerrure(monde);
+                        this.creerPorteSerrure(scanner.next(),monde, serrure, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
+                        break;
+
+                    case "Porte":
+                        af.creerPorte(scanner.next(),monde, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
+                        break;
+
+                    case "Cle":
+                        Cle cle =af.creerCle((Porte)this.monde.getEntite(scanner.next()));
+                        ((Piece)this.monde.getEntite(scanner.next())).deposer(cle);
+                        break;
+
+                    case "Monstre":
+                        af.creerMonstre(scanner.next(), monde, scanner.nextInt(), scanner.nextInt(), (Piece)this.monde.getEntite(scanner.next()));
+                        break;
+
+                    case "JoueurHumain":
+                        this.creerJoueurHumain(scanner.next(), monde, scanner.nextInt(), scanner.nextInt(), (Piece)this.monde.getEntite(scanner.next()));
+                        break;
+
+                    case "ConditionDeFinVivantDansPiece":
+                        this.creerConditionDeFinVivantDansPiece(scanner, monde);
+                        break;
+
+                    default :
+                        System.out.println(String.format("Mot cle inconnu : %s", premier_mot));
+                }
+                //String ligne=scanner.nextLine();
+            }
+        }
+
+        /*
+        if (!scanner.next().equals("Monde"))
+        {
+            System.out.println("Doit etre monde");
             scanner.close();
         }
-        this.monde = new Monde(scanner.next());
+
+        this.monde = af.creerMonde(scanner.next());
+
         scanner.nextLine();
         while (scanner.hasNextLine()){
             String premier_mot=scanner.next();
             switch (premier_mot){
                 case "Piece":
-                    this.creerPiece(scanner.next(), monde);
+                    af.creerPiece(scanner.next(), monde);
 
                     break;
                 case "PorteSerrure":
-                    Serrure serrure = new Serrure(monde);
+                    Serrure serrure = af.creerSerrure(monde);
                     this.creerPorteSerrure(scanner.next(),monde, serrure, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
                     break;
                 case "Porte":
-                    this.creerPorte(scanner.next(),monde, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
+                    af.creerPorte(scanner.next(),monde, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
                     break;
                 case "Cle":
-                    Cle cle =((Porte)this.monde.getEntite(scanner.next())).getSerrure().creerCle();
+                    Cle cle =af.creerCle((Porte)this.monde.getEntite(scanner.next()));
                     ((Piece)this.monde.getEntite(scanner.next())).deposer(cle);
                     break;
                 case "JoueurHumain":
-                    this.creerJoueurHumain(scanner.next(), monde, scanner.nextInt(), scanner.nextInt(), (Piece)this.monde.getEntite(scanner.next()));
+                    af.creerMonstre(scanner.next(), monde, scanner.nextInt(), scanner.nextInt(), (Piece)this.monde.getEntite(scanner.next()));
                     break;
                 case "ConditionDeFinVivantDansPiece":
                     this.creerConditionDeFinVivantDansPiece(scanner, monde);
@@ -74,7 +152,7 @@ public class LecteurDescription implements Lecteur{
                     System.out.println(String.format("Mot cle inconnu : %s", premier_mot));
             }
             //String ligne=scanner.nextLine();
-        }
+        }*/
     scanner.close();
     }
 
