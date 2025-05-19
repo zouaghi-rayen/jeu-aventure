@@ -18,13 +18,5 @@ public class Identifiant implements Visitable{
         return this.identifiant;
     }
 
-    @Override
-    public String toString(){
-        return String.format("Identifiant {%s}",this.getIdentifiant());
-    }
-    
-    @Override
-    public void accepter(Visiteur v) throws Throwable{
-        v.visiter(this);
-    }
+
 }

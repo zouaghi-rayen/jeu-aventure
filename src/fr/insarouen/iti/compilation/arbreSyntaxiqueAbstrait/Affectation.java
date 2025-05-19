@@ -28,8 +28,4 @@ public class Affectation implements Visitable{
         return String.format("Affectation{ Identifiant = %s, AppelDeFonction = %s",this.getIdentifiant(),this.getAppelDeFonction());
     }
 
-    @Override
-    public void accepter(Visiteur v) throws Throwable{
-        v.visiter(this);
-    }
 } 

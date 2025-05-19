@@ -13,13 +13,9 @@ public class Parametre  implements Visitable{
     }
 
     
-    public String getParametre(){
+    public String getNom(){
         return this.parametre;
     }
 
-    @Override
-    public void accepter(Visiteur v) throws Throwable{
-        v.visiter(this);
-    }
 
 }

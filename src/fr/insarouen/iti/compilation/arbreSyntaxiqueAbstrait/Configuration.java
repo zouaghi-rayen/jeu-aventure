@@ -16,6 +16,7 @@ import java.util.List;
  */
 
 public class Configuration implements Visitable{
+
     private List<Affectation> affectations;
 
     public Configuration(ArrayList<Affectation> affectations){
@@ -30,8 +31,5 @@ public class Configuration implements Visitable{
      * @param v le visteur
      * @throws Throwable
      */
-    @Override
-    public void accepter(Visiteur v) throws Throwable{
-        v.visiter(this);
-    }
+
 }

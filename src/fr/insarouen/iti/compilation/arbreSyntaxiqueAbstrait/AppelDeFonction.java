@@ -31,9 +31,4 @@ public class AppelDeFonction implements Visitable{
     public String toString(){
         return String.format("Appel de fonction  {Fonction : %s, Parametres : %s}",this.getFonction(),this.getParametres());
     }
-
-    @Override
-    public void accepter(Visiteur v) throws Throwable{
-        v.visiter(this);
-    }
 }

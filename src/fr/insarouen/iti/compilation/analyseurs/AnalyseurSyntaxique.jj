@@ -19,22 +19,19 @@ options {
 }
 
 PARSER_BEGIN(AnalyseurSyntaxique)
-package fr.insarouen.iti.compilation.lightgrep.analyseurs;
+package fr.insarouen.iti.compilation.analyseurs;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
 
-import fr.insarouen.iti.compilation.lightgrep.automate.Lettre;
-import fr.insarouen.iti.compilation.lightgrep.automate.LettreException;
-import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.ExpressionRationnelle;
-import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.ExpressionRationnelleElementaire;
-import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.ZeroAN;
-import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.ZeroOuUn;
-import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.UnAN;
-import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.Concatenation;
-import fr.insarouen.iti.compilation.lightgrep.arbreSyntaxiqueAbstrait.Union;
+import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Affectation;
+import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.AppelDeFonction;
+import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Configuration;
+import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Identifiant;
+import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Parametre;
+
 
 
 public class AnalyseurSyntaxique {
@@ -53,9 +50,10 @@ TOKEN : {
     | <CARACTERE: <LETTRE_MIN>|<LETTRE_MAJ> | ["0"-"9", "_"]>
     | <FONCTION:"monde"|"porte"|"piece"|"cle"|"humain"|"pied_de_biche"|"serrure"|"monstre"|"cdf_vivant_dans_piece"|"cdf_vivant_possede"|"cdf_conjonction">
     | <ETAT:"SUCCES"|"ENCOURS"|"ECHEC">
-    | <NATUREL : "0" | (["1"-"9"]["0"-"9"]*)>
-    | <IDENTIFIANT: <LETTRE_MIN> (<CARACTERE>)*>
-    | <CHAINE : <GUILLEMET> <IDENTIFIANT> <GUILLEMET>>
+    | <NATUREL : "0"|(["1"-"9"](["0"-"9"])*)>
+    | <IDENTIFIANT: <LETTRE_MIN>(<CARACTERE>)*>
+    | <CONSTANTE:<ETAT>|<CHAINE>|<NATUREL>>
+    | <CHAINE : <GUILLEMET><IDENTIFIANT><GUILLEMET>>
     | <OU:"|">
     | <PARAG:"(">
     | <PARAD:")">
@@ -63,67 +61,68 @@ TOKEN : {
     | <EGAL : "=">
     | <GUILLEMET : "\"">
     | <VIRGULE:",">
+
 }
 
 
 Configuration configuration() :
 {
   Configuration configuration;
-  List<Affectation> listeAffectations = new ArrayList();
+  ArrayList<Affectation> listeAffectations = new ArrayList();
   Affectation aff;
 }
 {
   (
-  aff = Affectation(){
-    listeAffectations.add(aff)
-  }
-  )*
-  { return listeAffectations }
+  aff = affectation(){
+    listeAffectations.add(aff);
+  })*
+  {return new Configuration(listeAffectations);}
 }
 
 
 Affectation affectation() :
 {
-  Identifiant id;
   AppelDeFonction adf;
+  Token identifiant;
 }
 {
-  id = Identifiant();
+  identifiant = <IDENTIFIANT>
   <EGAL>{}
-  adf = AppelDeFonction();
-  {return (id, adf);}
+  adf = appelFonction()
+  {return new Affectation(new Identifiant(identifiant.image), adf);}
 }
 
 
 AppelDeFonction appelFonction():
 {
+  Token t;
   Parametre param;
-  List<Parametre> params = new ArrayList();
+  ArrayList<Parametre> params = new ArrayList();
 }
 {
-  <FONCTION>{}
+  t = <FONCTION>
   <PARAG>{}
-  param = Parametre();
-  params.add(param);
-  
+  param = param(){
+    params.add(param);
+  }  
   (
     <VIRGULE>{
-      param = Parametre();
+      param = param();
       params.add(param);
     }
   )*
   <PARAD>{}
-  {return <FONCTION>, params } //je pense ça va pas marcher le <FONCTION>
+  {return new AppelDeFonction(t.image, params);} //je pense ça va pas marcher le <FONCTION>
 }
 
 
 Parametre param():
 {
-  String nom;
+  Token nom;
 }
 {
-  nom = String(); //pas sure que ce soit vraiment utile mais jsp
-  {return nom;}
+  nom = <CONSTANTE> //pas sure que ce soit vraiment utile mais jsp
+  {return new Parametre(nom.image);}
 }
 
 //je crois pas que je doive mettre constante enft ?
