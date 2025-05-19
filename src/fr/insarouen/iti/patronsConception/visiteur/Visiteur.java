@@ -11,7 +11,7 @@ import java.lang.reflect.Method;
 /**
  * Interface pour les classes qui peuvent visitées un Visitable suivant 
  * le patron de conception Visiteur.
- * @author delestre
+ * @author pijama
  */
 public interface Visiteur {
 
