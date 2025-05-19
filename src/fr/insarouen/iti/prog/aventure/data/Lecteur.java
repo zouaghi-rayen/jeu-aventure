@@ -13,7 +13,7 @@ public interface Lecteur {
      * Methode getMonde qui permet de lire le monde 
      * @return Le monde qui est lu dans le fichier sauvegarde ou description
      */
-    Monde getMonde();
+    Monde getMonde() throws Exception;
 
     /**
      * Methpde qui permet de lire les conditions de fin 

@@ -16,11 +16,15 @@ import fr.insarouen.iti.prog.aventure.elements.structure.*;
 
 import java.util.*;
 
-public class EnregistreurBaseDeDonnees extends BaseDeDonnees
+import fr.insarouen.iti.prog.aventure.data.*;
+
+import fr.insarouen.iti.prog.aventure.conditions.*;
+
+public class EnregistreurBaseDeDonnees extends BaseDeDonnees implements Enregistreur
 {
     private static Map<String,String> correspondanceClassesJavaTablesBDD;
 
-    public EnregistreurBaseDeDonnees(String url, String utilisateur, String motDePasse) throws SQLException
+    public EnregistreurBaseDeDonnees(String url, String utilisateur, String motDePasse) throws SQLException 
     {
         super(url, utilisateur, motDePasse);
         EnregistreurBaseDeDonnees.correspondanceClassesJavaTablesBDD = new HashMap<>();
@@ -210,4 +214,9 @@ public class EnregistreurBaseDeDonnees extends BaseDeDonnees
             this.ecrireDansLaBDD(entite,false,true);
         }
     }
+
+    @Override
+    public void enregistrer(Monde monde, Collection<ConditionDeFin> conditionsDeFin ) throws IOException{
+
+    } 
 }

@@ -17,7 +17,7 @@ import fr.insarouen.iti.prog.aventure.elements.ActivationImpossibleAvecObjetExce
  */
 public class Serrure extends Objet{
     /**Le nom de la clé associée */
-    private String nom_cle;
+    protected String nom_cle;
     /** l'etat de la serrure */
     private Etat etat=Etat.VERROUILLE;
 

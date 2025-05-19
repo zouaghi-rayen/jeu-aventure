@@ -61,6 +61,7 @@ public class LecteurDescription implements Lecteur{
             case "ITIAventure" :
                 af = new ITIAventureFactory();
         }
+        
         scanner.nextLine();
         if(af != null)
         {
@@ -72,87 +73,48 @@ public class LecteurDescription implements Lecteur{
 
             this.monde = af.creerMonde(scanner.next());
 
-            scanner.nextLine();
+            
             while (scanner.hasNextLine()){
-                String premier_mot=scanner.next();
+                Scanner line = new Scanner(scanner.nextLine());
+                if (!line.hasNext()) continue;
+                String premier_mot=line.next();
                 switch (premier_mot){
                     case "Piece":
-                        af.creerPiece(scanner.next(), monde);
+                        af.creerPiece(line.next(), monde);
 
                         break;
                         
                     case "PorteSerrure":
                         Serrure serrure = af.creerSerrure(monde);
-                        this.creerPorteSerrure(scanner.next(),monde, serrure, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
+                        this.creerPorteSerrure(line.next(),monde, serrure, (Piece)this.monde.getEntite(line.next()), (Piece)this.monde.getEntite(line.next()));
                         break;
 
                     case "Porte":
-                        af.creerPorte(scanner.next(),monde, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
+                        af.creerPorte(line.next(),monde, (Piece)this.monde.getEntite(line.next()), (Piece)this.monde.getEntite(line.next()));
                         break;
 
                     case "Cle":
-                        Cle cle =af.creerCle((Porte)this.monde.getEntite(scanner.next()));
-                        ((Piece)this.monde.getEntite(scanner.next())).deposer(cle);
+                        Cle cle =af.creerCle((Porte)this.monde.getEntite(line.next()));
+                        ((Piece)this.monde.getEntite(line.next())).deposer(cle);
                         break;
 
                     case "Monstre":
-                        af.creerMonstre(scanner.next(), monde, scanner.nextInt(), scanner.nextInt(), (Piece)this.monde.getEntite(scanner.next()));
+                        af.creerMonstre(line.next(), monde, line.nextInt(), line.nextInt(), (Piece)this.monde.getEntite(line.next()));
                         break;
 
                     case "JoueurHumain":
-                        this.creerJoueurHumain(scanner.next(), monde, scanner.nextInt(), scanner.nextInt(), (Piece)this.monde.getEntite(scanner.next()));
+                        this.creerJoueurHumain(line.next(), monde, line.nextInt(), line.nextInt(), (Piece)this.monde.getEntite(line.next()));
                         break;
 
                     case "ConditionDeFinVivantDansPiece":
-                        this.creerConditionDeFinVivantDansPiece(scanner, monde);
+                        this.creerConditionDeFinVivantDansPiece(line, monde);
                         break;
 
                     default :
                         System.out.println(String.format("Mot cle inconnu : %s", premier_mot));
                 }
-                //String ligne=scanner.nextLine();
             }
         }
-
-        /*
-        if (!scanner.next().equals("Monde"))
-        {
-            System.out.println("Doit etre monde");
-            scanner.close();
-        }
-
-        this.monde = af.creerMonde(scanner.next());
-
-        scanner.nextLine();
-        while (scanner.hasNextLine()){
-            String premier_mot=scanner.next();
-            switch (premier_mot){
-                case "Piece":
-                    af.creerPiece(scanner.next(), monde);
-
-                    break;
-                case "PorteSerrure":
-                    Serrure serrure = af.creerSerrure(monde);
-                    this.creerPorteSerrure(scanner.next(),monde, serrure, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
-                    break;
-                case "Porte":
-                    af.creerPorte(scanner.next(),monde, (Piece)this.monde.getEntite(scanner.next()), (Piece)this.monde.getEntite(scanner.next()));
-                    break;
-                case "Cle":
-                    Cle cle =af.creerCle((Porte)this.monde.getEntite(scanner.next()));
-                    ((Piece)this.monde.getEntite(scanner.next())).deposer(cle);
-                    break;
-                case "JoueurHumain":
-                    af.creerMonstre(scanner.next(), monde, scanner.nextInt(), scanner.nextInt(), (Piece)this.monde.getEntite(scanner.next()));
-                    break;
-                case "ConditionDeFinVivantDansPiece":
-                    this.creerConditionDeFinVivantDansPiece(scanner, monde);
-                    break;
-                default :
-                    System.out.println(String.format("Mot cle inconnu : %s", premier_mot));
-            }
-            //String ligne=scanner.nextLine();
-        }*/
     scanner.close();
     }
 

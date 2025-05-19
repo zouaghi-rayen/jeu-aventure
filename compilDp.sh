@@ -17,3 +17,5 @@ javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/spaceopera/VaisseauSpatial.java 
 
 javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/data/LecteurDescription.java
+
+javac -classpath ./classes -sourcepath ./src -d ./classes ./src/fr/insarouen/iti/prog/aventure/testDP.java

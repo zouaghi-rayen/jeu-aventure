@@ -18,39 +18,41 @@ import fr.insarouen.iti.prog.aventure.NomDEntiteDejaUtiliseDansLeMondeException;
 
 public class ITISpaceOperaFactory extends AbstractFactory
 {
-    public Galaxie creerMonde(String nom)
+    public Monde creerMonde(String nom)
     {
         return new Galaxie(nom);
 
     }
 
-    public Alien creerMonstre(String nom, Monde monde, int pointsVie, int pointsForce, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException
+    public Monstre creerMonstre(String nom, Monde monde, int pointsVie, int pointsForce, Piece piece) throws NomDEntiteDejaUtiliseDansLeMondeException
     {
         return new Alien(nom,monde,pointsVie,pointsForce,piece);
 
     }
 
-    public VaisseauSpatial creerPiece(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException
+    public Piece creerPiece(String nom, Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException
     {
         return new VaisseauSpatial(nom,monde);
 
     }
 
-    public Teleporteur creerPorte(String nom, Monde monde, Piece pieceA, Piece pieceB) throws NomDEntiteDejaUtiliseDansLeMondeException
+    public Porte creerPorte(String nom, Monde monde, Piece pieceA, Piece pieceB) throws NomDEntiteDejaUtiliseDansLeMondeException
     {
         return new Teleporteur(nom,monde,pieceA,pieceB);
 
     }
 
-    public LecteurBadge creerSerrure(Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException
+    public Serrure creerSerrure(Monde monde) throws NomDEntiteDejaUtiliseDansLeMondeException
     {
         return new LecteurBadge(monde);
 
     }
 
-    public Badge creerCle(Porte porte) throws NomDEntiteDejaUtiliseDansLeMondeException
+    public Cle creerCle(Porte porte) throws NomDEntiteDejaUtiliseDansLeMondeException
     {
-        return (Badge)porte.getSerrure().creerCle();
+        Cle cle = porte.getSerrure().creerCle();
+        Badge badge = (Badge)cle;
+        return badge;
 
     }
 }

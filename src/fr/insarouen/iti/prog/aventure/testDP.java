@@ -1,5 +1,16 @@
 package fr.insarouen.iti.prog.aventure;
 
+import java.io.*;
+
+import fr.insarouen.iti.prog.aventure.*;
+
+import fr.insarouen.iti.prog.aventure.conditions.*;
+
+import java.util.Collection;
+
+import fr.insarouen.iti.prog.aventure.data.*;
+
+
 public  class testDP
 {
     public testDP()
@@ -7,29 +18,47 @@ public  class testDP
 
     }
 
+    public static LecteurDescription creerLecteurDescription(String fichierLecture) throws Exception
+    {
+        Reader reader = new BufferedReader(new FileReader(fichierLecture));
+        return new LecteurDescription(reader);
+    }
+
+    public static LecteurSerialisation creerLecteurSerialisation(String fichierLecture) throws Exception
+    {
+        ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fichierLecture));
+        return new LecteurSerialisation(ois);
+    }
+
+    public static EnregistreurSerialisation creerEnregistreurSerialisation(String fichirOuEnregistrer) throws Exception
+    {
+        ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fichirOuEnregistrer)); 
+        return new EnregistreurSerialisation(oos);
+    }
+
+    
     public static void main (String[] args) throws Exception
     {
-        EnregistreurSerialisation enr = new EnregistreurSerialisation("test.txt");
-        LecteurDescription lect = new LecteurDescription("test.txt");
+        if (args.length <=1)
+        {
+            throw new Exception("Pas de fichiers en parametre");
+        }
 
-        Monde monde = new Monde("ROUEN");
-        Piece piece = new Piece("INSA ROUEN", monde);
-        PiedDeBiche pdb = new PiedDeBiche("pdb",monde);
-        piece.deposer(pdb);
-        Piece salledebain = new Piece("Salle de Bain",monde);
-        PiedDeBiche pieddebiche = new PiedDeBiche("le pied", monde);
-        salledebain.deposer(pieddebiche);
-        JoueurHumain rayen = new JoueurHumain("Rayen",monde,500,50,salledebain,pieddebiche);
-        ConditionDeFinVivantDansPiece cond = new ConditionDeFinVivantDansPiece(Etat.SUCCES, rayen, salledebain);
-        Collection<ConditionDeFin> conds = new ArrayList<ConditionDeFin>();
-        conds.add(cond);
-
+        LecteurDescription lect = testDP.creerLecteurDescription(args[0]);
+        Monde monde = lect.getMonde();
+        monde.getEntites().stream().filter(i->i.getClass().getSimpleName().equals("Piece")).forEach(t->System.out.println(t.toString()));
+        System.out.println("Partie Chargée une fois");
+        System.out.println(monde.toString());
+        Collection<ConditionDeFin> conds = lect.getConditionsDeFin();
+        
+        EnregistreurSerialisation enr = testDP.creerEnregistreurSerialisation(args[1]);
         enr.enregistrer(monde,conds);
         System.out.println("Partie Enregistrée");
-        System.out.println(monde.toString());
 
-        Monde nouveaumonde = lect.getMonde();
-        System.out.println("Partie Chargée");
+        LecteurSerialisation ls = testDP.creerLecteurSerialisation(args[1]);
+        Monde nouveaumonde = ls.getMonde();
+        System.out.println("Partie Chargée une deuxième fois");
         System.out.println(nouveaumonde.toString());
+
     }
 } 
