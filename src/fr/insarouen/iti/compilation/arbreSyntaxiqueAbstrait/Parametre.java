@@ -4,7 +4,7 @@ import fr.insarouen.iti.patronsConception.visiteur.Visiteur;
 import fr.insarouen.iti.patronsConception.visiteur.Visitable;
 import java.lang.Throwable;
 
-public class Parametre extends AppelDeFonction implements Visitable{
+public class Parametre  implements Visitable{
 
     private String parametre;
 

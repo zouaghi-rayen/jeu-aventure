@@ -9,7 +9,7 @@ import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AppelDeFonction extends Affectation implements Visitable{
+public class AppelDeFonction implements Visitable{
 
     private String fonction;
     private List<Parametre> params;

@@ -5,13 +5,12 @@ import fr.insarouen.iti.patronsConception.visiteur.Visitable;
 import fr.insarouen.iti.patronsConception.visiteur.Visiteur;
 import java.lang.Throwable;
 
-public class Affectation extends Configuration implements Visitable{
+public class Affectation implements Visitable{
 
     private AppelDeFonction appelDeFonction;
     private Identifiant id;
 
     public Affectation(Identifiant id, AppelDeFonction appelDeFonction){
-        super()
         this.id = id;
         this.appelDeFonction = appelDeFonction;
     }
