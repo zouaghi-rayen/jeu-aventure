@@ -62,18 +62,74 @@ TOKEN : {
     | <ZERO_N:"*">
     | <EGAL : "=">
     | <GUILLEMET : "\"">
+    | <VIRGULE:",">
 }
 
 
-Configuration 
+Configuration configuration() :
+{
+  Configuration configuration;
+  List<Affectation> listeAffectations = new ArrayList();
+  Affectation aff;
+}
+{
+  (
+  aff = Affectation(){
+    listeAffectations.add(aff)
+  }
+  )*
+  { return listeAffectations }
+}
 
 
+Affectation affectation() :
+{
+  Identifiant id;
+  AppelDeFonction adf;
+}
+{
+  id = Identifiant();
+  <EGAL>{}
+  adf = AppelDeFonction();
+  {return (id, adf);}
+}
 
 
+AppelDeFonction appelFonction():
+{
+  Parametre param;
+  List<Parametre> params = new ArrayList();
+}
+{
+  <FONCTION>{}
+  <PARAG>{}
+  param = Parametre();
+  params.add(param);
+  
+  (
+    <VIRGULE>{
+      param = Parametre();
+      params.add(param);
+    }
+  )*
+  <PARAD>{}
+  {return <FONCTION>, params } //je pense ça va pas marcher le <FONCTION>
+}
 
 
+Parametre param():
+{
+  String nom;
+}
+{
+  nom = String(); //pas sure que ce soit vraiment utile mais jsp
+  {return nom;}
+}
+
+//je crois pas que je doive mettre constante enft ?
 
 
+/*
 ExpressionRationnelle expressionRationnelle() throws LettreException :
 // @u:start expressionRationnelle
 
@@ -223,3 +279,4 @@ Lettre lettre() :
 }
 
 // @u:end lettre
+*/
