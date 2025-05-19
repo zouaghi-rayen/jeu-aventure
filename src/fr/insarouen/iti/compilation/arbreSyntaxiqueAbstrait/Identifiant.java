@@ -6,7 +6,7 @@ import fr.insarouen.iti.patronsConception.visiteur.Visiteur;
 import java.lang.Throwable;
 
 
-public class Identifiant extends Affectation implements Visitable{
+public class Identifiant implements Visitable{
 
     private String identifiant;
 
@@ -20,7 +20,7 @@ public class Identifiant extends Affectation implements Visitable{
 
     @Override
     public String toString(){
-        String.format("Identifiant {%s}",this.getIdentifiant());
+        return String.format("Identifiant {%s}",this.getIdentifiant());
     }
     
     @Override
