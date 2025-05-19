@@ -8,7 +8,7 @@ package fr.insarouen.iti.patronsConception.visiteur;
 /**
  * Interface pour les classes qui peuvent être visitées par un visiteur suivant 
  * le patron de conception Visiteur.
- * @author delestre
+ * @author pijama
  */
 public interface Visitable {
     /**
