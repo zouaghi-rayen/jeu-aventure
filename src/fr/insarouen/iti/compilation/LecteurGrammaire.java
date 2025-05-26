@@ -9,8 +9,6 @@ import fr.insarouen.iti.prog.aventure.elements.objets.*;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.*;
 import fr.insarouen.iti.prog.aventure.elements.vivants.*;
 import fr.insarouen.iti.prog.aventure.conditions.*;
-import fr.insarouen.iti.compilation.analyseurs.*;
-import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.*;
 import java.util.*;
 
 public class LecteurGrammaire implements Visiteur, Lecteur {
@@ -209,7 +207,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
         return pdb;
     }
 
-    // ----- Création des conditions de fin -----
+    // Création des conditions de fin
 
     private ConditionDeFin creerConditionDeFinVivantDansPiece(EtatDuJeu etat, Vivant vivant, Piece piece) {
         ConditionDeFin condition = new ConditionDeFinVivantDansPiece(etat, vivant, piece);
