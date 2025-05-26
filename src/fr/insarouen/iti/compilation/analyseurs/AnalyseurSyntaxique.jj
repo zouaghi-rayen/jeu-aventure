@@ -31,8 +31,8 @@ import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.AppelDeFonction;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Configuration;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Identifiant;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Parametre;
-
-
+import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Constante;
+import fr.insarouen.iti.prog.aventure.EtatDuJeu;
 
 public class AnalyseurSyntaxique {
 }
@@ -42,6 +42,7 @@ PARSER_END(AnalyseurSyntaxique)
 SKIP : {
   " "
   | "\t"
+  | "\n"
 }
 
 TOKEN : {
@@ -52,7 +53,6 @@ TOKEN : {
     | <ETAT:"SUCCES"|"ENCOURS"|"ECHEC">
     | <NATUREL : "0"|(["1"-"9"](["0"-"9"])*)>
     | <IDENTIFIANT: <LETTRE_MIN>(<CARACTERE>)*>
-    | <CONSTANTE:<ETAT>|<CHAINE>|<NATUREL>>
     | <CHAINE : <GUILLEMET><IDENTIFIANT><GUILLEMET>>
     | <OU:"|">
     | <PARAG:"(">
@@ -87,7 +87,7 @@ Affectation affectation() :
 }
 {
   identifiant = <IDENTIFIANT>
-  <EGAL>{}
+  <EGAL>
   adf = appelFonction()
   {return new Affectation(new Identifiant(identifiant.image), adf);}
 }
@@ -101,181 +101,58 @@ AppelDeFonction appelFonction():
 }
 {
   t = <FONCTION>
-  <PARAG>{}
+  <PARAG>
   param = param(){
     params.add(param);
-  }  
+  }
   (
     <VIRGULE>{
       param = param();
       params.add(param);
     }
   )*
-  <PARAD>{}
+  <PARAD>
   {return new AppelDeFonction(t.image, params);} //je pense ça va pas marcher le <FONCTION>
 }
 
 
 Parametre param():
 {
-  Token nom;
+  Constante nom;
+  AppelDeFonction adf;
+  Token id;
 }
 {
-  nom = <CONSTANTE> //pas sure que ce soit vraiment utile mais jsp
-  {return new Parametre(nom.image);}
+  nom = constante() {return new Parametre(nom);}
+  | adf = appelFonction() {return new Parametre(adf);}
+  | id = <IDENTIFIANT> {return new Parametre(new Identifiant(id.image));}
+
 }
 
-//je crois pas que je doive mettre constante enft ?
 
-
-/*
-ExpressionRationnelle expressionRationnelle() throws LettreException :
-// @u:start expressionRationnelle
-
+Constante constante():
 {
-  ExpressionRationnelle res, op, erc;
-  Set<ExpressionRationnelle> set = new HashSet();
+  Token etat;
+  Token naturel;
+  Token chaine;
 }
 {
-  erc = expressionsRationnellesConcatenees()
-  (
-    <OU> op = expressionsRationnellesConcatenees() {  
-      set.add(op);
+  etat = <ETAT>{
+    switch (etat.image){
+    case "SUCCES":
+      return new Constante(EtatDuJeu.SUCCES);
+    case "ENCOURS":
+      return new Constante(EtatDuJeu.ENCOURS);
+    case "ECHEC":
+      return new Constante(EtatDuJeu.ECHEC);
     }
-  )* 
-  {
-    set.add(erc);
-    res = new Union(set);
   }
-  {return res;} 
-}
-
-// @u:end expressionRationnelle
-
-
- 
-ExpressionRationnelle expressionsRationnellesConcatenees()  throws LettreException :
-// @u:start expressionRationnellesConcatenees
-
-{
-  ExpressionRationnelle res, suite, erb;
-  List list = new ArrayList();
-}
-
-{
-  erb = expressionRationnelleBasique()
-  
-  (
-    suite = expressionRationnelleBasique(){
-      list.add(suite);
-    }
-  )*{
-    list.addFirst(erb);
-    res = new Concatenation(list);
+  | chaine = <CHAINE>{
+    return new Constante(chaine.image);
   }
-{return res;}
+
+  | naturel = <NATUREL>{
+    return new Constante(Integer.parseInt(naturel.image));
+  }
+
 }
-
-// @u:end expressionRationnellesConcatenees
-
-
-ExpressionRationnelle expressionRationnelleBasique() throws LettreException :
-// @u:start expressionRationnelleBasique
-
-{
-  ExpressionRationnelle res;
-}
-
-{
-  res = expressionRationnelleElementaire()
-  (
-  <ZERO_N> {res = new ZeroAN(res);}
-  | <ZERO_UN> {res = new ZeroOuUn(res);}
-  | <UN_N> {res = new UnAN(res);}
-  )?{}
-  {return res;} 
-}
-
-// @u:end expressionRationnelleBasique
-
-
-ExpressionRationnelle expressionRationnelleElementaire() throws LettreException :
-// @u:start expressionRationnelleElementaire
-
-{
-  ExpressionRationnelle res, exp; 
-  Lettre l;
-  Set<Lettre> el;
-}
-{
-  (<PARAG> exp = expressionRationnelle() <PARAD> {res = exp;}
-  | l = lettre() {res = new ExpressionRationnelleElementaire(l) ;}
-  | <JOKER>  {res = new ExpressionRationnelleElementaire(Lettre.toutesLesLettresPossibles());} 
-  | <CROCHETG> (
-    el = ensembleDeLettres() <CROCHETD> {
-      res = new ExpressionRationnelleElementaire(el);  
-    } 
-
-    | <CIRCONFLEXE> el = ensembleDeLettres() <CROCHETD> {
-        res = new ExpressionRationnelleElementaire(Lettre.lettresComplementaires(el));   
-      } 
-  ))
-  {return res;} 
-}
-
-// @u:end expressionRationnelleElementaire
-
-
-Set<Lettre> ensembleDeLettres() throws LettreException :
-// @u:start ensembleDeLettres
-
-{
-  Set<Lettre> res = new HashSet<>(), suite, eel;
-}
-
-{
-  eel = elementsEnsembleDeLettres() 
-  (
-    suite = elementsEnsembleDeLettres(){
-      res.addAll(suite);
-    }
-  )*
-  {res.addAll(eel);}
-  {return res;}
-}
-
-// @u:end ensembleDeLettres
-
-
-Set<Lettre> elementsEnsembleDeLettres() throws LettreException :
-// @u:start elementsEnsembleDeLettres
-
-{ 
-  Set<Lettre> res = new HashSet<>();
-  Lettre l, l2;
-}
-  
-{ l = lettre() { res.add(l);}
-  (
-    <TIRET> l2 = lettre() {res.addAll(Lettre.toutesLesLettresComprisesEntre(l, l2));}
-  )?
-  {return res;}
-}
-
-// @u:end elementsEnsembleDeLettres
-
-Lettre lettre() :
-// @u:start lettre
-
-{
-  Token t;
-  Lettre res;
-}
-
-{ 
-  t = <CARACTERE>{ return new Lettre(t.image.charAt(0)); }
-  | t = <CARACTERE_ECHAPE>{ return new Lettre(t.image.charAt(1)); }
-}
-
-// @u:end lettre
-*/

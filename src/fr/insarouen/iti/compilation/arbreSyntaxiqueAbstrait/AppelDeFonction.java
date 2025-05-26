@@ -16,7 +16,7 @@ public class AppelDeFonction implements Visitable{
 
     public AppelDeFonction(String fonction, ArrayList<Parametre> params){
         this.fonction = fonction;
-        this.params.addAll(params);
+        this.params = params;
     }
 
     public String getFonction(){

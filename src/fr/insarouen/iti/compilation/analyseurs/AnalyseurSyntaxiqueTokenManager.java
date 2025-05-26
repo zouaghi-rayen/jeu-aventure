@@ -9,6 +9,8 @@ import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.AppelDeFonction;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Configuration;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Identifiant;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Parametre;
+import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Constante;
+import fr.insarouen.iti.prog.aventure.EtatDuJeu;
 
 /** Token Manager. */
 public class AnalyseurSyntaxiqueTokenManager implements AnalyseurSyntaxiqueConstants
@@ -41,7 +43,7 @@ private int jjMoveStringLiteralDfa0_0()
    switch(curChar)
    {
       case 34:
-         return jjStartNfaWithStates_0(0, 17, 108);
+         return jjStartNfaWithStates_0(0, 17, 11);
       case 40:
          return jjStopAtPos(0, 13);
       case 41:
@@ -69,7 +71,7 @@ private int jjStartNfaWithStates_0(int pos, int kind, int state)
 private int jjMoveNfa_0(int startState, int curPos)
 {
    int startsAt = 0;
-   jjnewStateCnt = 133;
+   jjnewStateCnt = 115;
    int i = 1;
    jjstateSet[0] = startState;
    int kind = 0x7fffffff;
@@ -87,74 +89,59 @@ private int jjMoveNfa_0(int startState, int curPos)
                case 0:
                   if ((0x3ff000000000000L & l) != 0L)
                   {
-                     if (kind > 5)
-                        kind = 5;
+                     if (kind > 6)
+                        kind = 6;
                   }
                   else if (curChar == 34)
-                     jjAddStates(0, 1);
+                     jjstateSet[jjnewStateCnt++] = 11;
                   if ((0x3fe000000000000L & l) != 0L)
                   {
-                     if (kind > 8)
-                        kind = 8;
-                     jjCheckNAddTwoStates(105, 106);
+                     if (kind > 9)
+                        kind = 9;
+                     jjCheckNAdd(9);
                   }
                   else if (curChar == 48)
                   {
-                     if (kind > 8)
-                        kind = 8;
+                     if (kind > 9)
+                        kind = 9;
                   }
                   break;
-               case 86:
+               case 7:
+                  if (curChar == 48 && kind > 9)
+                     kind = 9;
+                  break;
+               case 8:
+                  if ((0x3fe000000000000L & l) == 0L)
+                     break;
+                  if (kind > 9)
+                     kind = 9;
+                  jjCheckNAdd(9);
+                  break;
+               case 9:
                   if ((0x3ff000000000000L & l) == 0L)
                      break;
                   if (kind > 9)
                      kind = 9;
-                  jjstateSet[jjnewStateCnt++] = 86;
+                  jjCheckNAdd(9);
                   break;
-               case 103:
-                  if (curChar == 48 && kind > 8)
-                     kind = 8;
+               case 10:
+                  if (curChar == 34)
+                     jjstateSet[jjnewStateCnt++] = 11;
+                  break;
+               case 12:
+                  if ((0x3ff000000000000L & l) != 0L)
+                     jjAddStates(0, 1);
+                  break;
+               case 13:
+                  if (curChar == 34 && kind > 11)
+                     kind = 11;
                   break;
                case 104:
-                  if ((0x3fe000000000000L & l) == 0L)
-                     break;
-                  if (kind > 8)
-                     kind = 8;
-                  jjCheckNAddTwoStates(105, 106);
-                  break;
-               case 105:
-                  if ((0x3ff000000000000L & l) == 0L)
-                     break;
-                  if (kind > 8)
-                     kind = 8;
-                  jjCheckNAdd(105);
-                  break;
-               case 106:
                   if ((0x3ff000000000000L & l) == 0L)
                      break;
                   if (kind > 10)
                      kind = 10;
-                  jjCheckNAdd(106);
-                  break;
-               case 107:
-                  if (curChar == 34)
-                     jjAddStates(0, 1);
-                  break;
-               case 109:
-                  if ((0x3ff000000000000L & l) != 0L)
-                     jjAddStates(2, 3);
-                  break;
-               case 110:
-                  if (curChar == 34 && kind > 10)
-                     kind = 10;
-                  break;
-               case 112:
-                  if ((0x3ff000000000000L & l) != 0L)
-                     jjAddStates(4, 5);
-                  break;
-               case 113:
-                  if (curChar == 34 && kind > 11)
-                     kind = 11;
+                  jjstateSet[jjnewStateCnt++] = 104;
                   break;
                default : break;
             }
@@ -167,40 +154,34 @@ private int jjMoveNfa_0(int startState, int curPos)
          {
             switch(jjstateSet[--i])
             {
-               case 108:
-                  if ((0x7fffffe07fffffeL & l) != 0L)
-                     jjCheckNAddTwoStates(112, 113);
-                  if ((0x7fffffe07fffffeL & l) != 0L)
-                     jjCheckNAddTwoStates(109, 110);
-                  break;
                case 0:
                   if ((0x7fffffe87fffffeL & l) != 0L)
                   {
-                     if (kind > 5)
-                        kind = 5;
+                     if (kind > 6)
+                        kind = 6;
                   }
                   if ((0x7fffffe07fffffeL & l) != 0L)
                   {
-                     if (kind > 3)
-                        kind = 3;
-                     jjCheckNAdd(86);
+                     if (kind > 4)
+                        kind = 4;
+                     jjCheckNAdd(104);
                   }
-                  if ((0x2000000020L & l) != 0L)
-                     jjAddStates(6, 9);
-                  else if ((0x8000000080000L & l) != 0L)
-                     jjAddStates(10, 12);
+                  if ((0x8000000080000L & l) != 0L)
+                     jjAddStates(2, 3);
                   else if ((0x800000008L & l) != 0L)
-                     jjAddStates(13, 16);
+                     jjAddStates(4, 7);
                   else if ((0x1000000010000L & l) != 0L)
-                     jjAddStates(17, 19);
+                     jjAddStates(8, 10);
                   else if ((0x200000002000L & l) != 0L)
-                     jjAddStates(20, 21);
+                     jjAddStates(11, 12);
+                  else if ((0x2000000020L & l) != 0L)
+                     jjAddStates(13, 14);
                   else if ((0x10000000100L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 5;
                   break;
                case 1:
-                  if ((0x400000004000L & l) != 0L && kind > 6)
-                     kind = 6;
+                  if ((0x400000004000L & l) != 0L && kind > 7)
+                     kind = 7;
                   break;
                case 2:
                   if ((0x20000000200L & l) != 0L)
@@ -222,159 +203,143 @@ private int jjMoveNfa_0(int startState, int curPos)
                   if ((0x10000000100L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 5;
                   break;
-               case 7:
-                  if ((0x200000002000L & l) != 0L)
-                     jjAddStates(20, 21);
-                  break;
-               case 8:
-                  if ((0x2000000020L & l) != 0L && kind > 6)
-                     kind = 6;
-                  break;
-               case 9:
-               case 56:
-                  if ((0x1000000010L & l) != 0L)
-                     jjCheckNAdd(8);
-                  break;
-               case 10:
-                  if ((0x400000004000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 9;
-                  break;
                case 11:
-                  if ((0x800000008000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 10;
+                  if ((0x7fffffe07fffffeL & l) != 0L)
+                     jjCheckNAddTwoStates(12, 13);
                   break;
                case 12:
-               case 88:
-                  if ((0x4000000040000L & l) != 0L)
-                     jjCheckNAdd(8);
-                  break;
-               case 13:
-                  if ((0x10000000100000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 12;
+                  if ((0x7fffffe87fffffeL & l) != 0L)
+                     jjCheckNAddTwoStates(12, 13);
                   break;
                case 14:
-                  if ((0x8000000080000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 13;
+                  if ((0x2000000020L & l) != 0L)
+                     jjAddStates(13, 14);
                   break;
                case 15:
-                  if ((0x400000004000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 14;
+                  if ((0x8000000080000L & l) != 0L && kind > 8)
+                     kind = 8;
                   break;
                case 16:
-                  if ((0x800000008000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 15;
+                  if ((0x4000000040000L & l) != 0L)
+                     jjCheckNAdd(15);
                   break;
                case 17:
-                  if ((0x1000000010000L & l) != 0L)
-                     jjAddStates(17, 19);
+                  if ((0x20000000200000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 16;
                   break;
                case 18:
-                  if ((0x10000000100000L & l) != 0L)
-                     jjCheckNAdd(8);
+                  if ((0x800000008000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 17;
                   break;
                case 19:
-                  if ((0x4000000040000L & l) != 0L)
+                  if ((0x800000008L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 18;
                   break;
                case 20:
-                  if ((0x800000008000L & l) != 0L)
+                  if ((0x400000004000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 19;
                   break;
                case 21:
-               case 37:
-                  if ((0x800000008L & l) != 0L)
-                     jjCheckNAdd(8);
+                  if ((0x800000008L & l) != 0L && kind > 8)
+                     kind = 8;
                   break;
                case 22:
                   if ((0x2000000020L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 21;
                   break;
                case 23:
-                  if ((0x20000000200L & l) != 0L)
+                  if ((0x10000000100L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 22;
                   break;
                case 24:
-                  if ((0x10000000100L & l) != 0L)
-                     jjCheckNAdd(8);
+                  if ((0x800000008L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 23;
                   break;
                case 25:
-                  if ((0x800000008L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 24;
+                  if ((0x200000002000L & l) != 0L)
+                     jjAddStates(11, 12);
                   break;
                case 26:
-                  if ((0x20000000200L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 25;
+                  if ((0x2000000020L & l) != 0L && kind > 7)
+                     kind = 7;
                   break;
                case 27:
-                  if ((0x400000004L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 26;
+               case 74:
+                  if ((0x1000000010L & l) != 0L)
+                     jjCheckNAdd(26);
                   break;
                case 28:
-                  if (curChar == 95)
+                  if ((0x400000004000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 27;
                   break;
                case 29:
-                  if ((0x2000000020L & l) != 0L)
+                  if ((0x800000008000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 28;
                   break;
                case 30:
-                  if ((0x1000000010L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 29;
+               case 106:
+                  if ((0x4000000040000L & l) != 0L)
+                     jjCheckNAdd(26);
                   break;
                case 31:
-                  if (curChar == 95)
+                  if ((0x10000000100000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 30;
                   break;
                case 32:
-                  if ((0x1000000010L & l) != 0L)
+                  if ((0x8000000080000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 31;
                   break;
                case 33:
-                  if ((0x2000000020L & l) != 0L)
+                  if ((0x400000004000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 32;
                   break;
                case 34:
-                  if ((0x20000000200L & l) != 0L)
+                  if ((0x800000008000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 33;
                   break;
                case 35:
-                  if ((0x800000008L & l) != 0L)
-                     jjAddStates(13, 16);
+                  if ((0x1000000010000L & l) != 0L)
+                     jjAddStates(8, 10);
                   break;
                case 36:
-                  if ((0x100000001000L & l) != 0L)
-                     jjCheckNAdd(8);
+                  if ((0x10000000100000L & l) != 0L)
+                     jjCheckNAdd(26);
+                  break;
+               case 37:
+                  if ((0x4000000040000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 36;
                   break;
                case 38:
-                  if ((0x2000000020L & l) != 0L)
+                  if ((0x800000008000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 37;
                   break;
                case 39:
-                  if ((0x20000000200L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 38;
+               case 55:
+                  if ((0x800000008L & l) != 0L)
+                     jjCheckNAdd(26);
                   break;
                case 40:
-                  if ((0x1000000010000L & l) != 0L)
+                  if ((0x2000000020L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 39;
                   break;
                case 41:
-                  if (curChar == 95)
+                  if ((0x20000000200L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 40;
                   break;
                case 42:
-                  if ((0x8000000080000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 41;
+                  if ((0x10000000100L & l) != 0L)
+                     jjCheckNAdd(26);
                   break;
                case 43:
-                  if ((0x400000004000L & l) != 0L)
+                  if ((0x800000008L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 42;
                   break;
                case 44:
-                  if ((0x200000002L & l) != 0L)
+                  if ((0x20000000200L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 43;
                   break;
                case 45:
-                  if ((0x1000000010L & l) != 0L)
+                  if ((0x400000004L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 44;
                   break;
                case 46:
@@ -382,83 +347,83 @@ private int jjMoveNfa_0(int startState, int curPos)
                      jjstateSet[jjnewStateCnt++] = 45;
                   break;
                case 47:
-                  if ((0x10000000100000L & l) != 0L)
+                  if ((0x2000000020L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 46;
                   break;
                case 48:
-                  if ((0x400000004000L & l) != 0L)
+                  if ((0x1000000010L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 47;
                   break;
                case 49:
-                  if ((0x200000002L & l) != 0L)
+                  if (curChar == 95)
                      jjstateSet[jjnewStateCnt++] = 48;
                   break;
                case 50:
-                  if ((0x40000000400000L & l) != 0L)
+                  if ((0x1000000010L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 49;
                   break;
                case 51:
-                  if ((0x20000000200L & l) != 0L)
+                  if ((0x2000000020L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 50;
                   break;
                case 52:
-                  if ((0x40000000400000L & l) != 0L)
+                  if ((0x20000000200L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 51;
                   break;
                case 53:
-                  if (curChar == 95)
-                     jjstateSet[jjnewStateCnt++] = 52;
+                  if ((0x800000008L & l) != 0L)
+                     jjAddStates(4, 7);
                   break;
                case 54:
-                  if ((0x4000000040L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 53;
+                  if ((0x100000001000L & l) != 0L)
+                     jjCheckNAdd(26);
                   break;
-               case 55:
-                  if ((0x1000000010L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 54;
+               case 56:
+                  if ((0x2000000020L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 55;
                   break;
                case 57:
-                  if ((0x2000000020L & l) != 0L)
+                  if ((0x20000000200L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 56;
                   break;
                case 58:
-                  if ((0x8000000080000L & l) != 0L)
+                  if ((0x1000000010000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 57;
                   break;
                case 59:
-                  if ((0x8000000080000L & l) != 0L)
+                  if (curChar == 95)
                      jjstateSet[jjnewStateCnt++] = 58;
                   break;
                case 60:
-                  if ((0x800000008000L & l) != 0L)
+                  if ((0x8000000080000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 59;
                   break;
                case 61:
-                  if ((0x1000000010000L & l) != 0L)
+                  if ((0x400000004000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 60;
                   break;
                case 62:
-                  if (curChar == 95)
+                  if ((0x200000002L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 61;
                   break;
                case 63:
-                  if ((0x10000000100000L & l) != 0L)
+                  if ((0x1000000010L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 62;
                   break;
                case 64:
-                  if ((0x400000004000L & l) != 0L)
+                  if (curChar == 95)
                      jjstateSet[jjnewStateCnt++] = 63;
                   break;
                case 65:
-                  if ((0x200000002L & l) != 0L)
+                  if ((0x10000000100000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 64;
                   break;
                case 66:
-                  if ((0x40000000400000L & l) != 0L)
+                  if ((0x400000004000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 65;
                   break;
                case 67:
-                  if ((0x20000000200L & l) != 0L)
+                  if ((0x200000002L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 66;
                   break;
                case 68:
@@ -466,230 +431,186 @@ private int jjMoveNfa_0(int startState, int curPos)
                      jjstateSet[jjnewStateCnt++] = 67;
                   break;
                case 69:
-                  if (curChar == 95)
+                  if ((0x20000000200L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 68;
                   break;
                case 70:
-                  if ((0x4000000040L & l) != 0L)
+                  if ((0x40000000400000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 69;
                   break;
                case 71:
-                  if ((0x1000000010L & l) != 0L)
+                  if (curChar == 95)
                      jjstateSet[jjnewStateCnt++] = 70;
                   break;
                case 72:
-                  if ((0x800000008000L & l) != 0L)
-                     jjCheckNAdd(1);
+                  if ((0x4000000040L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 71;
                   break;
                case 73:
-                  if ((0x20000000200L & l) != 0L)
+                  if ((0x1000000010L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 72;
                   break;
-               case 74:
-                  if ((0x10000000100000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 73;
-                  break;
                case 75:
-                  if ((0x800000008L & l) != 0L)
+                  if ((0x2000000020L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 74;
                   break;
                case 76:
-                  if ((0x400000004000L & l) != 0L)
+                  if ((0x8000000080000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 75;
                   break;
                case 77:
-                  if ((0x800000008000L & l) != 0L)
+                  if ((0x8000000080000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 76;
                   break;
                case 78:
-                  if ((0x40000000400L & l) != 0L)
+                  if ((0x800000008000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 77;
                   break;
                case 79:
-                  if ((0x400000004000L & l) != 0L)
+                  if ((0x1000000010000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 78;
                   break;
                case 80:
-                  if ((0x800000008000L & l) != 0L)
+                  if (curChar == 95)
                      jjstateSet[jjnewStateCnt++] = 79;
                   break;
                case 81:
-                  if ((0x800000008L & l) != 0L)
+                  if ((0x10000000100000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 80;
                   break;
                case 82:
-                  if (curChar == 95)
+                  if ((0x400000004000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 81;
                   break;
                case 83:
-                  if ((0x4000000040L & l) != 0L)
+                  if ((0x200000002L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 82;
                   break;
                case 84:
-                  if ((0x1000000010L & l) != 0L)
+                  if ((0x40000000400000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 83;
                   break;
                case 85:
-                  if ((0x7fffffe07fffffeL & l) == 0L)
-                     break;
-                  if (kind > 3)
-                     kind = 3;
-                  jjCheckNAdd(86);
+                  if ((0x20000000200L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 84;
                   break;
                case 86:
-                  if ((0x7fffffe87fffffeL & l) == 0L)
-                     break;
-                  if (kind > 9)
-                     kind = 9;
-                  jjCheckNAdd(86);
+                  if ((0x40000000400000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 85;
                   break;
                case 87:
-                  if ((0x8000000080000L & l) != 0L)
-                     jjAddStates(10, 12);
+                  if (curChar == 95)
+                     jjstateSet[jjnewStateCnt++] = 86;
+                  break;
+               case 88:
+                  if ((0x4000000040L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 87;
                   break;
                case 89:
-                  if ((0x20000000200000L & l) != 0L)
+                  if ((0x1000000010L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 88;
                   break;
                case 90:
-                  if ((0x4000000040000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 89;
+                  if ((0x800000008000L & l) != 0L)
+                     jjCheckNAdd(1);
                   break;
                case 91:
-                  if ((0x4000000040000L & l) != 0L)
+                  if ((0x20000000200L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 90;
                   break;
                case 92:
-                  if ((0x2000000020L & l) != 0L)
+                  if ((0x10000000100000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 91;
                   break;
                case 93:
-                  if ((0x8000000080000L & l) != 0L && kind > 7)
-                     kind = 7;
+                  if ((0x800000008L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 92;
                   break;
                case 94:
-                  if ((0x2000000020L & l) != 0L)
-                     jjCheckNAdd(93);
+                  if ((0x400000004000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 93;
                   break;
                case 95:
-                  if ((0x800000008L & l) != 0L)
+                  if ((0x800000008000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 94;
                   break;
                case 96:
-                  if ((0x800000008L & l) != 0L)
+                  if ((0x40000000400L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 95;
                   break;
                case 97:
-                  if ((0x20000000200000L & l) != 0L)
+                  if ((0x400000004000L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 96;
                   break;
                case 98:
-                  if ((0x8000000080000L & l) != 0L && kind > 10)
-                     kind = 10;
+                  if ((0x800000008000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 97;
                   break;
                case 99:
-                  if ((0x2000000020L & l) != 0L)
-                     jjCheckNAdd(98);
+                  if ((0x800000008L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 98;
                   break;
                case 100:
-                  if ((0x800000008L & l) != 0L)
+                  if (curChar == 95)
                      jjstateSet[jjnewStateCnt++] = 99;
                   break;
                case 101:
-                  if ((0x800000008L & l) != 0L)
+                  if ((0x4000000040L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 100;
                   break;
                case 102:
-                  if ((0x20000000200000L & l) != 0L)
+                  if ((0x1000000010L & l) != 0L)
                      jjstateSet[jjnewStateCnt++] = 101;
                   break;
+               case 103:
+                  if ((0x7fffffe07fffffeL & l) == 0L)
+                     break;
+                  if (kind > 4)
+                     kind = 4;
+                  jjCheckNAdd(104);
+                  break;
+               case 104:
+                  if ((0x7fffffe87fffffeL & l) == 0L)
+                     break;
+                  if (kind > 10)
+                     kind = 10;
+                  jjCheckNAdd(104);
+                  break;
+               case 105:
+                  if ((0x8000000080000L & l) != 0L)
+                     jjAddStates(2, 3);
+                  break;
+               case 107:
+                  if ((0x20000000200000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 106;
+                  break;
+               case 108:
+                  if ((0x4000000040000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 107;
+                  break;
                case 109:
-                  if ((0x7fffffe87fffffeL & l) != 0L)
-                     jjCheckNAddTwoStates(109, 110);
+                  if ((0x4000000040000L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 108;
+                  break;
+               case 110:
+                  if ((0x2000000020L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 109;
                   break;
                case 111:
-                  if ((0x7fffffe07fffffeL & l) != 0L)
-                     jjCheckNAddTwoStates(112, 113);
+                  if ((0x2000000020L & l) != 0L)
+                     jjCheckNAdd(15);
                   break;
                case 112:
-                  if ((0x7fffffe87fffffeL & l) != 0L)
-                     jjCheckNAddTwoStates(112, 113);
+                  if ((0x800000008L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 111;
+                  break;
+               case 113:
+                  if ((0x800000008L & l) != 0L)
+                     jjstateSet[jjnewStateCnt++] = 112;
                   break;
                case 114:
-                  if ((0x2000000020L & l) != 0L)
-                     jjAddStates(6, 9);
-                  break;
-               case 115:
-                  if ((0x4000000040000L & l) != 0L)
-                     jjCheckNAdd(93);
-                  break;
-               case 116:
                   if ((0x20000000200000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 115;
-                  break;
-               case 117:
-                  if ((0x800000008000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 116;
-                  break;
-               case 118:
-                  if ((0x800000008L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 117;
-                  break;
-               case 119:
-                  if ((0x400000004000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 118;
-                  break;
-               case 120:
-                  if ((0x800000008L & l) != 0L && kind > 7)
-                     kind = 7;
-                  break;
-               case 121:
-                  if ((0x2000000020L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 120;
-                  break;
-               case 122:
-                  if ((0x10000000100L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 121;
-                  break;
-               case 123:
-                  if ((0x800000008L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 122;
-                  break;
-               case 124:
-                  if ((0x800000008L & l) != 0L && kind > 10)
-                     kind = 10;
-                  break;
-               case 125:
-                  if ((0x2000000020L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 124;
-                  break;
-               case 126:
-                  if ((0x10000000100L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 125;
-                  break;
-               case 127:
-                  if ((0x800000008L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 126;
-                  break;
-               case 128:
-                  if ((0x4000000040000L & l) != 0L)
-                     jjCheckNAdd(98);
-                  break;
-               case 129:
-                  if ((0x20000000200000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 128;
-                  break;
-               case 130:
-                  if ((0x800000008000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 129;
-                  break;
-               case 131:
-                  if ((0x800000008L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 130;
-                  break;
-               case 132:
-                  if ((0x400000004000L & l) != 0L)
-                     jjstateSet[jjnewStateCnt++] = 131;
+                     jjstateSet[jjnewStateCnt++] = 113;
                   break;
                default : break;
             }
@@ -714,15 +635,14 @@ private int jjMoveNfa_0(int startState, int curPos)
          kind = 0x7fffffff;
       }
       ++curPos;
-      if ((i = jjnewStateCnt) == (startsAt = 133 - (jjnewStateCnt = startsAt)))
+      if ((i = jjnewStateCnt) == (startsAt = 115 - (jjnewStateCnt = startsAt)))
          return curPos;
       try { curChar = input_stream.readChar(); }
       catch(java.io.IOException e) { return curPos; }
    }
 }
 static final int[] jjnextStates = {
-   108, 111, 109, 110, 112, 113, 119, 123, 127, 132, 92, 97, 102, 36, 55, 71, 
-   84, 20, 23, 34, 11, 16, 
+   12, 13, 110, 114, 54, 73, 89, 102, 38, 41, 52, 29, 34, 20, 24, 
 };
 
 /** Token literal values. */
@@ -735,14 +655,14 @@ public static final String[] lexStateNames = {
    "DEFAULT",
 };
 static final long[] jjtoToken = {
-   0x7fff9L, 
+   0x7fff1L, 
 };
 static final long[] jjtoSkip = {
-   0x6L, 
+   0xeL, 
 };
 protected SimpleCharStream input_stream;
-private final int[] jjrounds = new int[133];
-private final int[] jjstateSet = new int[266];
+private final int[] jjrounds = new int[115];
+private final int[] jjstateSet = new int[230];
 protected char curChar;
 /** Constructor. */
 public AnalyseurSyntaxiqueTokenManager(SimpleCharStream stream){
@@ -769,7 +689,7 @@ private void ReInitRounds()
 {
    int i;
    jjround = 0x80000001;
-   for (i = 133; i-- > 0;)
+   for (i = 115; i-- > 0;)
       jjrounds[i] = 0x80000000;
 }
 
@@ -841,7 +761,7 @@ public Token getNextToken()
    }
 
    try { input_stream.backup(0);
-      while (curChar <= 32 && (0x100000200L & (1L << curChar)) != 0L)
+      while (curChar <= 32 && (0x100000600L & (1L << curChar)) != 0L)
          curChar = input_stream.BeginToken();
    }
    catch (java.io.IOException e1) { continue EOFLoop; }

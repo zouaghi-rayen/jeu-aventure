@@ -11,21 +11,19 @@ public interface AnalyseurSyntaxiqueConstants {
   /** End of File. */
   int EOF = 0;
   /** RegularExpression Id. */
-  int LETTRE_MIN = 3;
+  int LETTRE_MIN = 4;
   /** RegularExpression Id. */
-  int LETTRE_MAJ = 4;
+  int LETTRE_MAJ = 5;
   /** RegularExpression Id. */
-  int CARACTERE = 5;
+  int CARACTERE = 6;
   /** RegularExpression Id. */
-  int FONCTION = 6;
+  int FONCTION = 7;
   /** RegularExpression Id. */
-  int ETAT = 7;
+  int ETAT = 8;
   /** RegularExpression Id. */
-  int NATUREL = 8;
+  int NATUREL = 9;
   /** RegularExpression Id. */
-  int IDENTIFIANT = 9;
-  /** RegularExpression Id. */
-  int CONSTANTE = 10;
+  int IDENTIFIANT = 10;
   /** RegularExpression Id. */
   int CHAINE = 11;
   /** RegularExpression Id. */
@@ -51,6 +49,7 @@ public interface AnalyseurSyntaxiqueConstants {
     "<EOF>",
     "\" \"",
     "\"\\t\"",
+    "\"\\n\"",
     "<LETTRE_MIN>",
     "<LETTRE_MAJ>",
     "<CARACTERE>",
@@ -58,7 +57,6 @@ public interface AnalyseurSyntaxiqueConstants {
     "<ETAT>",
     "<NATUREL>",
     "<IDENTIFIANT>",
-    "<CONSTANTE>",
     "<CHAINE>",
     "\"|\"",
     "\"(\"",

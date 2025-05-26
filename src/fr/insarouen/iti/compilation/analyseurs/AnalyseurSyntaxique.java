@@ -11,8 +11,8 @@ import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.AppelDeFonction;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Configuration;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Identifiant;
 import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Parametre;
-
-
+import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Constante;
+import fr.insarouen.iti.prog.aventure.EtatDuJeu;
 
 public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
 
@@ -42,7 +42,6 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
   Token identifiant;
     identifiant = jj_consume_token(IDENTIFIANT);
     jj_consume_token(EGAL);
-
     adf = appelFonction();
    {if (true) return new Affectation(new Identifiant(identifiant.image), adf);}
     throw new Error("Missing return statement in function");
@@ -54,7 +53,6 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
   ArrayList<Parametre> params = new ArrayList();
     t = jj_consume_token(FONCTION);
     jj_consume_token(PARAG);
-
     param = param();
     params.add(param);
     label_2:
@@ -72,15 +70,66 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
       params.add(param);
     }
     jj_consume_token(PARAD);
-
    {if (true) return new AppelDeFonction(t.image, params);}
     throw new Error("Missing return statement in function");
   }
 
   final public Parametre param() throws ParseException {
-  Token nom;
-    nom = jj_consume_token(CONSTANTE);
-   {if (true) return new Parametre(nom.image);}
+  Constante nom;
+  AppelDeFonction adf;
+  Token id;
+    switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+    case ETAT:
+    case NATUREL:
+    case CHAINE:
+      nom = constante();
+                     {if (true) return new Parametre(nom);}
+      break;
+    case FONCTION:
+      adf = appelFonction();
+                           {if (true) return new Parametre(adf);}
+      break;
+    case IDENTIFIANT:
+      id = jj_consume_token(IDENTIFIANT);
+                        {if (true) return new Parametre(new Identifiant(id.image));}
+      break;
+    default:
+      jj_la1[2] = jj_gen;
+      jj_consume_token(-1);
+      throw new ParseException();
+    }
+    throw new Error("Missing return statement in function");
+  }
+
+  final public Constante constante() throws ParseException {
+  Token etat;
+  Token naturel;
+  Token chaine;
+    switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+    case ETAT:
+      etat = jj_consume_token(ETAT);
+    switch (etat.image){
+    case "SUCCES":
+      {if (true) return new Constante(EtatDuJeu.SUCCES);}
+    case "ENCOURS":
+      {if (true) return new Constante(EtatDuJeu.ENCOURS);}
+    case "ECHEC":
+      {if (true) return new Constante(EtatDuJeu.ECHEC);}
+    }
+      break;
+    case CHAINE:
+      chaine = jj_consume_token(CHAINE);
+    {if (true) return new Constante(chaine.image);}
+      break;
+    case NATUREL:
+      naturel = jj_consume_token(NATUREL);
+    {if (true) return new Constante(Integer.parseInt(naturel.image));}
+      break;
+    default:
+      jj_la1[3] = jj_gen;
+      jj_consume_token(-1);
+      throw new ParseException();
+    }
     throw new Error("Missing return statement in function");
   }
 
@@ -93,13 +142,13 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
   public Token jj_nt;
   private int jj_ntk;
   private int jj_gen;
-  final private int[] jj_la1 = new int[2];
+  final private int[] jj_la1 = new int[4];
   static private int[] jj_la1_0;
   static {
       jj_la1_init_0();
    }
    private static void jj_la1_init_0() {
-      jj_la1_0 = new int[] {0x200,0x40000,};
+      jj_la1_0 = new int[] {0x400,0x40000,0xf80,0xb00,};
    }
 
   /** Constructor with InputStream. */
@@ -113,7 +162,7 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 2; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 4; i++) jj_la1[i] = -1;
   }
 
   /** Reinitialise. */
@@ -127,7 +176,7 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 2; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 4; i++) jj_la1[i] = -1;
   }
 
   /** Constructor. */
@@ -137,7 +186,7 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 2; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 4; i++) jj_la1[i] = -1;
   }
 
   /** Reinitialise. */
@@ -147,7 +196,7 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 2; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 4; i++) jj_la1[i] = -1;
   }
 
   /** Constructor with generated Token Manager. */
@@ -156,7 +205,7 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 2; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 4; i++) jj_la1[i] = -1;
   }
 
   /** Reinitialise. */
@@ -165,7 +214,7 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
     token = new Token();
     jj_ntk = -1;
     jj_gen = 0;
-    for (int i = 0; i < 2; i++) jj_la1[i] = -1;
+    for (int i = 0; i < 4; i++) jj_la1[i] = -1;
   }
 
   private Token jj_consume_token(int kind) throws ParseException {
@@ -221,7 +270,7 @@ public class AnalyseurSyntaxique implements AnalyseurSyntaxiqueConstants {
       la1tokens[jj_kind] = true;
       jj_kind = -1;
     }
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < 4; i++) {
       if (jj_la1[i] == jj_gen) {
         for (int j = 0; j < 32; j++) {
           if ((jj_la1_0[i] & (1<<j)) != 0) {

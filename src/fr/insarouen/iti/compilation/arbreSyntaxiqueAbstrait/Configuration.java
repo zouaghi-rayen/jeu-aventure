@@ -8,8 +8,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- 
- * Classe abstraite super classe de toutes les actions possibles 
+
+ * Classe abstraite super classe de toutes les actions possibles
  * de la calculatrice.
  * Elle implémente Visitable pour pouvoir être visitée par un visiteur.
  * @author pijama
@@ -17,7 +17,7 @@ import java.util.List;
 
 public class Configuration implements Visitable{
 
-    private List<Affectation> affectations;
+    private List<Affectation> affectations = new ArrayList<>();
 
     public Configuration(ArrayList<Affectation> affectations){
         this.affectations.addAll(affectations);
