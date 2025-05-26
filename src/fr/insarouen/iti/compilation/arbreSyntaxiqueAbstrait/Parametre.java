@@ -1,19 +1,17 @@
 package fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait;
 
-import fr.insarouen.iti.patronsConception.visiteur.Visiteur;
 import fr.insarouen.iti.patronsConception.visiteur.Visitable;
-import java.lang.Throwable;
 
 public class Parametre  implements Visitable{
 
-    private Constante parametre;
+    private Constante constante;
     private AppelDeFonction adf;
     private Identifiant id;
     private String type;
 
-    public Parametre(Constante parametre){
-        this.parametre = parametre;
-        this.type = "parametre";
+    public Parametre(Constante constante){
+        this.constante = constante;
+        this.type = "constante";
     }
 
     public Parametre(AppelDeFonction adf){
@@ -26,13 +24,21 @@ public class Parametre  implements Visitable{
         this.type = "identifiant";
     }
 
-    public String getNom(){
-        return this.parametre.getConstante();
+    public String getNom() {
+        return switch (type) {
+            case "constante" -> this.constante.getConstante();
+            case "identifiant" -> this.id.getNom();
+            case "appeldefonction" -> this.adf.getFonction();
+            default -> null;
+        };
     }
 
     public String getType(){
         return this.type;
     }
+    public Constante getConstante(){return this.constante;}
+    public Identifiant getIdentifiant(){return this.id;}
+    public AppelDeFonction getAppelDeFonction(){return this.adf;}
     // IL FAUT RAJOUTER LES GETTEUR BANDE DE C**S
 
 

@@ -48,4 +48,13 @@ public class ConditionDeFinVivantPossedeObjets extends ConditionDeFin {
         }
     return this.getEtatSiConditionVerifiee();
     }
+
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.getClass().getSimpleName() + "\n");
+        sb.append("Etat: " + this.getEtatSiConditionVerifiee() + "\n");
+        sb.append("Vivant: " + vivant.toString() + "\n");
+        sb.append("Objets: " + objets.toString() + "\n");
+        return sb.toString();
+    }
 }

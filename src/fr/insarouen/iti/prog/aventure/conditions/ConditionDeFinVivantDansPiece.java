@@ -42,4 +42,13 @@ public class ConditionDeFinVivantDansPiece extends ConditionDeFin {
         }
         return EtatDuJeu.ENCOURS; 
     }
+
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.getClass().getSimpleName() + "\n");
+        sb.append("Etat: " + this.getEtatSiConditionVerifiee() + "\n");
+        sb.append("Vivant: " + vivant.toString() + "\n");
+        sb.append("Piece: " + piece.toString() + "\n");
+        return sb.toString();
+    }
 }

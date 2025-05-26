@@ -49,7 +49,7 @@ TOKEN : {
     <LETTRE_MIN:["a"-"z"]>
     | <LETTRE_MAJ:["A"-"Z"]>
     | <CARACTERE: <LETTRE_MIN>|<LETTRE_MAJ> | ["0"-"9", "_"]>
-    | <FONCTION:"monde"|"porte"|"piece"|"cle"|"humain"|"pied_de_biche"|"serrure"|"monstre"|"cdf_vivant_dans_piece"|"cdf_vivant_possede"|"cdf_conjonction">
+    | <FONCTION:"monde"|"porte"|"piece"|"cle"|"humain"|"piedDeBiche"|"serrure"|"monstre"|"cdf_vivant_dans_piece"|"cdf_vivant_possede"|"cdf_conjonction">
     | <ETAT:"SUCCES"|"ENCOURS"|"ECHEC">
     | <NATUREL : "0"|(["1"-"9"](["0"-"9"])*)>
     | <IDENTIFIANT: <LETTRE_MIN>(<CARACTERE>)*>

@@ -27,9 +27,15 @@ public class Constante {
         this.type = "etatdujeu";
     }
 
-    public String getConstante(){
-        return this.constante;
+    public String getConstante() {
+        return switch (this.type) {
+            case "constante" -> this.constante;
+            case "naturel" -> this.naturel.toString();
+            case "etatdujeu" -> this.etat.toString();
+            default -> null;
+        };
     }
+
 
     public String getType(){
         return this.type;

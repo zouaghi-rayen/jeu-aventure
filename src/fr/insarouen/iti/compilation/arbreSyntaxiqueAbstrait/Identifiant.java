@@ -12,7 +12,7 @@ public class Identifiant{
         this.identifiant = identifiant;
     }
 
-    public String getIdentifiant(){
+    public String getNom(){
         return this.identifiant;
     }
 

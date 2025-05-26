@@ -50,4 +50,7 @@ public class ConditionDeFinVivantDansPieceEtPossedeObjets extends ConditionDeFin
         }
         return EtatDuJeu.ENCOURS;
     }
+
+
+
 }

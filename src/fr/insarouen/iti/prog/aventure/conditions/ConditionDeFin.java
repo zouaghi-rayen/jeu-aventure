@@ -35,6 +35,13 @@ public abstract class ConditionDeFin implements Serializable{
      * @return  l'etat du jeu : si la condition est vérifiée ça appellera getEtatSiConditionVerifiee, sinon ce sera en cours
      */
     public abstract EtatDuJeu verifierCondition();
+
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.getClass().getSimpleName() + "\n");
+        sb.append("Etat: " + this.getEtatSiConditionVerifiee() + "\n");
+        return sb.toString();
+    }
 }
 
 
