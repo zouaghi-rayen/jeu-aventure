@@ -1,0 +1,2 @@
+javac -classpath ./classes:/usr/share/java/postgresql-42.3.3.jar -sourcepath ./src -d ./classes src/fr/insarouen/iti/prog/aventure/testBD.java
+java -classpath ./classes:/usr/share/java/postgresql-42.3.3.jar fr.insarouen.iti.prog.aventure.testBD

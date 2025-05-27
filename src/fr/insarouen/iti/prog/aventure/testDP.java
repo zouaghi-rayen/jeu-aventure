@@ -13,10 +13,7 @@ import fr.insarouen.iti.prog.aventure.data.*;
 
 public  class testDP
 {
-    public testDP()
-    {
-
-    }
+    public testDP(){}
 
     public static LecteurDescription creerLecteurDescription(String fichierLecture) throws Exception
     {
@@ -43,7 +40,6 @@ public  class testDP
         {
             throw new Exception("Pas de fichiers en parametre");
         }
-
         LecteurDescription lect = testDP.creerLecteurDescription(args[0]);
         Monde monde = lect.getMonde();
         monde.getEntites().stream().filter(i->i.getClass().getSimpleName().equals("Piece")).forEach(t->System.out.println(t.toString()));
@@ -58,7 +54,7 @@ public  class testDP
         LecteurSerialisation ls = testDP.creerLecteurSerialisation(args[1]);
         Monde nouveaumonde = ls.getMonde();
         System.out.println("Partie Chargée une deuxième fois");
-        System.out.println(nouveaumonde.toString());
+        System.out.println(String.format("Les deux mondes sont ils egaux ? %s",nouveaumonde.toString().equals(monde.toString())));
 
     }
 } 

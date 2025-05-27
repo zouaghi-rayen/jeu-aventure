@@ -20,13 +20,9 @@ public class testBD
         LecteurBaseDeDonnees lbd = new LecteurBaseDeDonnees("jdbc:postgresql://iti-pg.insa-rouen.fr:5432/grtt9","grtt9","grtt9");
 
         Monde monde = new Monde("ROUEN");
-        enr.ecrireDansLaBDD(monde,true,false);
         Piece piece = new Piece("INSA ROUEN", monde);
-        enr.ecrireDansLaBDD(piece, true , false);
         PiedDeBiche pdb = new PiedDeBiche("pdb",monde);
         piece.deposer(pdb);
-        enr.ecrireDansLaBDD(pdb,true,false);
-        enr.ecrireDansLaBDD(pdb, false, true);
         Piece salledebain = new Piece("Salle de Bain",monde);
         PiedDeBiche pieddebiche = new PiedDeBiche("le pied", monde);
         salledebain.deposer(pieddebiche);
@@ -38,6 +34,6 @@ public class testBD
         Monde nouveaumonde = lbd.getMonde();
         System.out.println("Partie Chargée");
         System.out.println(nouveaumonde.toString());
-
+        System.out.println(String.format("Les deux mondes sont ils egaux ? %s",nouveaumonde.toString().equals(monde.toString())));
     }
 }
