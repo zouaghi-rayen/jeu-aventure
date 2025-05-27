@@ -9,6 +9,7 @@ import fr.insarouen.iti.prog.aventure.elements.objets.*;
 import fr.insarouen.iti.prog.aventure.elements.objets.serrurerie.*;
 import fr.insarouen.iti.prog.aventure.elements.vivants.*;
 import fr.insarouen.iti.prog.aventure.conditions.*;
+import fr.insarouen.iti.compilation.exceptions.*;
 import java.util.*;
 
 public class LecteurGrammaire implements Visiteur, Lecteur {
@@ -36,7 +37,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
     public void visiter(Affectation aff) throws Exception {
         String nomVariable = aff.getIdentifiant().getNom();
         if (variables.containsKey(nomVariable)) {
-            throw new RuntimeException("Variable déjà définie : " + nomVariable);
+            throw new VariableDejaDefinieException(nomVariable);
         }
         AppelDeFonction appel = aff.getAppelDeFonction();
         Object resultat = visiter(appel);
@@ -51,7 +52,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
                 case "identifiant":
                     String nomIdentifiant = p.getIdentifiant().getNom();
                     if (!variables.containsKey(nomIdentifiant)) {
-                        throw new RuntimeException("Variable non définie : " + nomIdentifiant);
+                        throw new VariableNonDefinieException(nomIdentifiant);
                     }
                     params_evalues.add(variables.get(nomIdentifiant));
                     break;
@@ -69,7 +70,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
                             params_evalues.add(EtatDuJeu.valueOf(c.getConstante()));
                             break;
                         default:
-                            throw new RuntimeException("Type de constante inconnu : " + c.getType());
+                            throw new TypeDeConstanteInconnuException(c.getType());
                     }
                     break;
 
@@ -77,7 +78,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
                     params_evalues.add(visiter(p.getAppelDeFonction()));
                     break;
                 default:
-                    throw new RuntimeException("Type de paramètre inconnu : " + p.getType());
+                    throw new TypeDeParametreInconnuException(p.getType());
             }
         }
 
@@ -153,7 +154,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
                 }
                 return creerConjonctionConditionDeFin((EtatDuJeu) parametres.get(0), cdfs.toArray(new ConditionDeFin[0]));*/
             default:
-                throw new IllegalArgumentException("Fonction inconnue : " + fonction);
+                throw new FonctionInconnuException(String.format("Fonction inconnue : %s",fonction));
         }
     }
 
