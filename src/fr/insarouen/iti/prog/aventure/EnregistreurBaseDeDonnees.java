@@ -1,222 +1,225 @@
+/**
+ * Classe responsable de l'enregistrement d'un monde et de ses entités dans une base de données.
+ * Elle hérite de BaseDeDonnees pour bénéficier des fonctionnalités de connexion, et implémente l'interface Enregistreur.
+ * 
+ * Cette classe utilise une correspondance entre les noms de classes Java et les noms des tables en base de données
+ * pour insérer dynamiquement les objets dans les tables appropriées.
+ */
+
 package fr.insarouen.iti.prog.aventure;
 
-import java.sql.* ;
-
-import java.io.* ;
-
-import java.util.Arrays;
-
-import fr.insarouen.iti.prog.aventure.elements.*;
-
-import fr.insarouen.iti.prog.aventure.elements.objets.*;
-
-import fr.insarouen.iti.prog.aventure.elements.vivants.*;
-
-import fr.insarouen.iti.prog.aventure.elements.structure.*;
-
+import java.sql.*;
+import java.io.*;
 import java.util.*;
 
+import fr.insarouen.iti.prog.aventure.elements.*;
+import fr.insarouen.iti.prog.aventure.elements.objets.*;
+import fr.insarouen.iti.prog.aventure.elements.vivants.*;
+import fr.insarouen.iti.prog.aventure.elements.structure.*;
 import fr.insarouen.iti.prog.aventure.data.*;
-
 import fr.insarouen.iti.prog.aventure.conditions.*;
 
-public class EnregistreurBaseDeDonnees extends BaseDeDonnees implements Enregistreur
-{
-    private static Map<String,String> correspondanceClassesJavaTablesBDD;
+public class EnregistreurBaseDeDonnees extends BaseDeDonnees implements Enregistreur {
 
-    public EnregistreurBaseDeDonnees(String url, String utilisateur, String motDePasse) throws SQLException 
-    {
+    /** Correspondance entre les noms de classes Java et les noms de tables dans la base de données */
+    private static Map<String, String> correspondanceClassesJavaTablesBDD;
+
+    /**
+     * Constructeur de la classe EnregistreurBaseDeDonnees.
+     * Initialise la connexion JDBC et la correspondance des classes avec les tables.
+     * 
+     * @param url URL de connexion JDBC
+     * @param utilisateur Nom d'utilisateur de la base de données
+     * @param motDePasse Mot de passe de la base de données
+     * @throws SQLException en cas de problème de connexion
+     */
+    public EnregistreurBaseDeDonnees(String url, String utilisateur, String motDePasse) throws SQLException {
         super(url, utilisateur, motDePasse);
-        EnregistreurBaseDeDonnees.correspondanceClassesJavaTablesBDD = new HashMap<>();
-        EnregistreurBaseDeDonnees.correspondanceClassesJavaTablesBDD.put("Monde","MONDE");
-        EnregistreurBaseDeDonnees.correspondanceClassesJavaTablesBDD.put("Piece","PIECE");
-        EnregistreurBaseDeDonnees.correspondanceClassesJavaTablesBDD.put("Porte","PORTE");
-        EnregistreurBaseDeDonnees.correspondanceClassesJavaTablesBDD.put("PiedDeBiche","PIED_DE_BICHE");
-        EnregistreurBaseDeDonnees.correspondanceClassesJavaTablesBDD.put("JoueurHumain","JOUEURHUMAIN");
+        correspondanceClassesJavaTablesBDD = new HashMap<>();
+        correspondanceClassesJavaTablesBDD.put("Monde", "MONDE");
+        correspondanceClassesJavaTablesBDD.put("Piece", "PIECE");
+        correspondanceClassesJavaTablesBDD.put("Porte", "PORTE");
+        correspondanceClassesJavaTablesBDD.put("PiedDeBiche", "PIED_DE_BICHE");
+        correspondanceClassesJavaTablesBDD.put("JoueurHumain", "JOUEURHUMAIN");
     }
 
-    public void ecrireDansLaBDD(Object objet,boolean ajoutEntites,boolean ajoutRelations) throws SQLException // Ajouter un élément dans la base de données
-    {
-
+    /**
+     * Insère un objet dans la base de données, selon s'il faut ajouter ses entités et/ou ses relations.
+     * 
+     * @param objet Objet à insérer (Monde, Piece, Porte, etc.)
+     * @param ajoutEntites true si les entités doivent être insérées
+     * @param ajoutRelations true si les relations doivent être insérées
+     * @throws SQLException en cas d'erreur SQL
+     */
+    public void ecrireDansLaBDD(Object objet, boolean ajoutEntites, boolean ajoutRelations) throws SQLException {
         String nomDeLaClasse = objet.getClass().getSimpleName();
-        String nomDeLaTable = EnregistreurBaseDeDonnees.correspondanceClassesJavaTablesBDD.get(nomDeLaClasse);
+        String nomDeLaTable = correspondanceClassesJavaTablesBDD.get(nomDeLaClasse);
         StringBuilder query = new StringBuilder();
         PreparedStatement pst;
-        switch(nomDeLaClasse)
-        {
+
+        switch (nomDeLaClasse) {
             case "Monde":
-                Monde mondeAEnregistrer = (Monde)objet;
-                if (ajoutEntites)
-                {
-                    query.append(String.format("INSERT INTO %s VALUES (?)",nomDeLaTable));
+                Monde monde = (Monde) objet;
+                if (ajoutEntites) {
+                    query.append(String.format("INSERT INTO %s VALUES (?)", nomDeLaTable));
                     this.prepareQuery(query.toString());
                     pst = this.getPst();
-                    pst.setString(1,mondeAEnregistrer.getNom());
+                    pst.setString(1, monde.getNom());
                     pst.executeUpdate();
                 }
                 break;
+
             case "Piece":
-                Piece pieceAEnregistrer = (Piece)objet;
-                if (ajoutEntites)
-                {
-                    query.append(String.format("INSERT INTO %s VALUES (?,?)",nomDeLaTable));
+                Piece piece = (Piece) objet;
+                if (ajoutEntites) {
+                    query.append(String.format("INSERT INTO %s VALUES (?,?)", nomDeLaTable));
                     this.prepareQuery(query.toString());
                     pst = this.getPst();
-                    pst.setString(1,pieceAEnregistrer.getNom());
-                    pst.setString(2,pieceAEnregistrer.getMonde().getNom());
+                    pst.setString(1, piece.getNom());
+                    pst.setString(2, piece.getMonde().getNom());
                     pst.executeUpdate();
                 }
-                
-                if (ajoutRelations)
-                {
-                    StringBuilder query1;
-                    Collection<Porte> portes = pieceAEnregistrer.getPortes();
-                    PreparedStatement autrePst;
-                    for (Porte p : portes)
-                    {
-                        query1 = new StringBuilder();
-                        query1.append("INSERT INTO PIECE_POSSEDE_PORTE VALUES (?,?,?)");
-                        autrePst = this.getConnexion().prepareStatement(query1.toString());
-                        autrePst.setString(1,pieceAEnregistrer.getNom());
-                        autrePst.setString(2,p.getNom());
-                        autrePst.setString(3,pieceAEnregistrer.getMonde().getNom());
+
+                if (ajoutRelations) {
+                    Collection<Porte> portes = piece.getPortes();
+                    for (Porte p : portes) {
+                        StringBuilder query1 = new StringBuilder("INSERT INTO PIECE_POSSEDE_PORTE VALUES (?,?,?)");
+                        PreparedStatement autrePst = this.getConnexion().prepareStatement(query1.toString());
+                        autrePst.setString(1, piece.getNom());
+                        autrePst.setString(2, p.getNom());
+                        autrePst.setString(3, piece.getMonde().getNom());
                         autrePst.executeUpdate();
                     }
                 }
                 break;
 
             case "Porte":
-                Porte porteAEnregistrer = (Porte)objet;
-                if (ajoutEntites)
-                {
-                    query.append(String.format("INSERT INTO %s VALUES (?,?,?)",nomDeLaTable));
+                Porte porte = (Porte) objet;
+                if (ajoutEntites) {
+                    query.append(String.format("INSERT INTO %s VALUES (?,?,?)", nomDeLaTable));
                     this.prepareQuery(query.toString());
                     pst = this.getPst();
-                    pst.setString(1,porteAEnregistrer.getNom());
-                    pst.setString(2,porteAEnregistrer.getEtat().toString());
-                    pst.setString(3,porteAEnregistrer.getMonde().getNom());
+                    pst.setString(1, porte.getNom());
+                    pst.setString(2, porte.getEtat().toString());
+                    pst.setString(3, porte.getMonde().getNom());
                     pst.executeUpdate();
                 }
                 break;
 
             case "PiedDeBiche":
-                PiedDeBiche pdbAEnregistrer = (PiedDeBiche)objet;
-                if (ajoutEntites)
-                {
-                    query.append(String.format("INSERT INTO %s(nom,estDeplacable) VALUES (?,?)",nomDeLaTable));
+                PiedDeBiche pdb = (PiedDeBiche) objet;
+                if (ajoutEntites) {
+                    query.append(String.format("INSERT INTO %s(nom,estDeplacable) VALUES (?,?)", nomDeLaTable));
                     this.prepareQuery(query.toString());
                     pst = this.getPst();
-                    pst.setString(1,pdbAEnregistrer.getNom());
-                    pst.setString(2,Boolean.toString(pdbAEnregistrer.estDeplacable()));
+                    pst.setString(1, pdb.getNom());
+                    pst.setString(2, Boolean.toString(pdb.estDeplacable()));
                     pst.executeUpdate();
                 }
-                
-                if (ajoutRelations)
-                {
-                    StringBuilder queryPcp;
-                    StringBuilder queryPdb;
-                    Collection<Entite> entites = pdbAEnregistrer.getMonde().getEntites();
-                    PreparedStatement pstPcp;
-                    PreparedStatement pstPdb;
-                    Piece piece;
-                    for (Entite entite:entites)
-                    {
-                        queryPcp = new StringBuilder();
-                        queryPdb = new StringBuilder();
-                        queryPcp.append("INSERT INTO PIECE_CONTIENT_PDB VALUES (?,?,?)");
-                        queryPdb.append(String.format("UPDATE %s SET nom_piece = ? WHERE nom = ?", nomDeLaTable));
-                        if (entite instanceof Piece)
-                        {
-                            piece = (Piece)entite; 
-                            if (piece.contientObjet(pdbAEnregistrer))
-                            {
-                                pstPdb = this.getConnexion().prepareStatement(queryPdb.toString());
-                                pstPdb.setString(1,piece.getNom());
-                                pstPdb.setString(2,pdbAEnregistrer.getNom());
+
+                if (ajoutRelations) {
+                    Collection<Entite> entites = pdb.getMonde().getEntites();
+                    for (Entite entite : entites) {
+                        if (entite instanceof Piece) {
+                            Piece pieceCible = (Piece) entite;
+                            if (pieceCible.contientObjet(pdb)) {
+                                String queryPdb = String.format("UPDATE %s SET nom_piece = ? WHERE nom = ?", nomDeLaTable);
+                                PreparedStatement pstPdb = this.getConnexion().prepareStatement(queryPdb);
+                                pstPdb.setString(1, pieceCible.getNom());
+                                pstPdb.setString(2, pdb.getNom());
                                 pstPdb.executeUpdate();
-                                pstPcp = this.getConnexion().prepareStatement(queryPcp.toString());
-                                pstPcp.setString(1,piece.getNom());
-                                pstPcp.setString(2,pdbAEnregistrer.getMonde().getNom());
-                                pstPcp.setString(3,pdbAEnregistrer.getNom());
-                                pstPcp.executeUpdate(); 
+
+                                String queryPcp = "INSERT INTO PIECE_CONTIENT_PDB VALUES (?,?,?)";
+                                PreparedStatement pstPcp = this.getConnexion().prepareStatement(queryPcp);
+                                pstPcp.setString(1, pieceCible.getNom());
+                                pstPcp.setString(2, pdb.getMonde().getNom());
+                                pstPcp.setString(3, pdb.getNom());
+                                pstPcp.executeUpdate();
                             }
                         }
                     }
-                }               
+                }
                 break;
 
             case "JoueurHumain":
-                JoueurHumain jhAEnregistrer = (JoueurHumain)objet;
-                if (ajoutEntites)
-                {
-                    query.append(String.format("INSERT INTO %s VALUES (?,?,?,?,?)",nomDeLaTable));
+                JoueurHumain joueur = (JoueurHumain) objet;
+                if (ajoutEntites) {
+                    query.append(String.format("INSERT INTO %s VALUES (?,?,?,?,?)", nomDeLaTable));
                     this.prepareQuery(query.toString());
                     pst = this.getPst();
-                    pst.setString(1,jhAEnregistrer.getNom());
-                    pst.setInt(2,jhAEnregistrer.getPointVie());
-                    pst.setInt(3,jhAEnregistrer.getPointForce());
-                    pst.setString(4,jhAEnregistrer.getPiece().getNom());
-                    pst.setString(5,jhAEnregistrer.getMonde().getNom());
+                    pst.setString(1, joueur.getNom());
+                    pst.setInt(2, joueur.getPointVie());
+                    pst.setInt(3, joueur.getPointForce());
+                    pst.setString(4, joueur.getPiece().getNom());
+                    pst.setString(5, joueur.getMonde().getNom());
                     pst.executeUpdate();
                 }
-                
-                if (ajoutRelations)
-                {
-                    StringBuilder autreQuery;
-                    Collection<Objet> objets = jhAEnregistrer.getObjets();
-                    if (!objets.isEmpty())
-                    {
-                        PreparedStatement autrePst;
-                        for (Objet o : objets)
-                        {
-                            if (o.getClass().getSimpleName().equals("PiedDeBiche"))
-                            {
-                                autreQuery = new StringBuilder();
-                                autreQuery.append(String.format("INSERT INTO JOUEUR_POSSEDE_PIED_DE_BICHE VALUES (?,?,?,?)"));
-                                autrePst = this.getConnexion().prepareStatement(autreQuery.toString());
-                                autrePst.setString(1,jhAEnregistrer.getNom());
-                                autrePst.setString(2,o.getNom());
-                                autrePst.setString(3,jhAEnregistrer.getPiece().getNom());
-                                autrePst.setString(4,jhAEnregistrer.getMonde().getNom());
-                                autrePst.executeUpdate();
-                            }
+
+                if (ajoutRelations) {
+                    Collection<Objet> objets = joueur.getObjets();
+                    for (Objet o : objets) {
+                        if (o instanceof PiedDeBiche) {
+                            String autreQuery = "INSERT INTO JOUEUR_POSSEDE_PIED_DE_BICHE VALUES (?,?,?,?)";
+                            PreparedStatement autrePst = this.getConnexion().prepareStatement(autreQuery);
+                            autrePst.setString(1, joueur.getNom());
+                            autrePst.setString(2, o.getNom());
+                            autrePst.setString(3, joueur.getPiece().getNom());
+                            autrePst.setString(4, joueur.getMonde().getNom());
+                            autrePst.executeUpdate();
                         }
-                    } 
+                    }
                 }
-                break; 
+                break;
         }
     }
 
-    public void enregistrerPartie(Monde monde) throws SQLException
-    {
+    /**
+     * Enregistre toutes les entités et relations d'un monde dans la base de données.
+     * 
+     * @param monde Le monde à enregistrer
+     * @throws SQLException en cas d'erreur SQL
+     */
+    public void enregistrerPartie(Monde monde) throws SQLException {
         this.enregistrerEntites(monde);
         this.enregistrerRelations(monde);
     }
 
-
-    public void enregistrerEntites(Monde monde) throws SQLException
-    {
-        this.ecrireDansLaBDD(monde,true,false);
+    /**
+     * Enregistre uniquement les entités du monde.
+     * 
+     * @param monde Le monde dont les entités doivent être enregistrées
+     * @throws SQLException en cas d'erreur SQL
+     */
+    public void enregistrerEntites(Monde monde) throws SQLException {
+        this.ecrireDansLaBDD(monde, true, false);
         Collection<Entite> entites = monde.getEntites();
-        for (Entite entite : entites)
-        {
-            this.ecrireDansLaBDD(entite,true,false);
+        for (Entite entite : entites) {
+            this.ecrireDansLaBDD(entite, true, false);
         }
     }
 
-
-
-    public void enregistrerRelations(Monde monde) throws SQLException
-    {
+    /**
+     * Enregistre uniquement les relations entre entités du monde.
+     * 
+     * @param monde Le monde dont les relations doivent être enregistrées
+     * @throws SQLException en cas d'erreur SQL
+     */
+    public void enregistrerRelations(Monde monde) throws SQLException {
         Collection<Entite> entites = monde.getEntites();
-        for (Entite entite : entites)
-        {
-            this.ecrireDansLaBDD(entite,false,true);
+        for (Entite entite : entites) {
+            this.ecrireDansLaBDD(entite, false, true);
         }
     }
 
+    /**
+     * Enregistrement d'un monde avec ses conditions de fin.
+     * 
+     * @param monde Le monde à enregistrer
+     * @param conditionsDeFin Les conditions de fin associées au monde
+     * @throws IOException si une erreur d'entrée/sortie survient
+     */
     @Override
-    public void enregistrer(Monde monde, Collection<ConditionDeFin> conditionsDeFin ) throws IOException{
-
-    } 
+    public void enregistrer(Monde monde, Collection<ConditionDeFin> conditionsDeFin) throws IOException {
+        // Méthode non implémentée
+    }
 }
