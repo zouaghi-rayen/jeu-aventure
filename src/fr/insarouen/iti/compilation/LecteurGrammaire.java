@@ -16,9 +16,9 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
 
     private Monde monde;
     private Configuration config;
-    private List<ConditionDeFin> conditions;
-    private List<Affectation> affectations;
-    private Map<String, Object> variables;
+    private final List<ConditionDeFin> conditions;
+    private  List<Affectation> affectations;
+    private final Map<String, Object> variables;
 
     public LecteurGrammaire(Configuration config) throws Throwable {
         this.config = config;
