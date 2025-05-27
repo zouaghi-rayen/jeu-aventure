@@ -34,7 +34,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
         }
     }
 
-    public void visiter(Affectation aff) throws Exception {
+    public void visiter(Affectation aff) throws Throwable {
         String nomVariable = aff.getIdentifiant().getNom();
         if (variables.containsKey(nomVariable)) {
             throw new VariableDejaDefinieException(nomVariable);
@@ -44,7 +44,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
         variables.put(nomVariable, resultat);
     }
 
-    public Object visiter(AppelDeFonction appel) throws Exception {
+    public Object visiter(AppelDeFonction appel) throws Throwable {
         List<Object> params_evalues = new ArrayList<>();
 
         for (Parametre p : appel.getParametres()) {
@@ -86,7 +86,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
     }
 
 
-    private Object creerObjet(String fonction, List<Object> parametres) throws Exception {
+    private Object creerObjet(String fonction, List<Object> parametres) throws Throwable {
         switch (fonction.toUpperCase()) {
             case "MONDE":
                 return this.creerMonde((String) parametres.getFirst());
@@ -192,7 +192,7 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
     }
 
     private JoueurHumain creerHumain(Monde monde, String nom, int force, int vie, Piece piece, Objet... objets)
-            throws Exception {
+            throws NomDEntiteDejaUtiliseDansLeMondeException, EntiteDejaDansUnAutreMondeException {
         return new JoueurHumain(nom, monde, force, vie, piece, objets);
     }
 
