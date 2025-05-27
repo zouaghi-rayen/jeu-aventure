@@ -89,55 +89,55 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
     private Object creerObjet(String fonction, List<Object> parametres) throws Exception {
         switch (fonction.toUpperCase()) {
             case "MONDE":
-                return this.creerMonde((String) parametres.get(0));
+                return this.creerMonde((String) parametres.getFirst());
 
             case "PIECE":
-                return this.creerPiece((Monde) parametres.get(0), (String) parametres.get(1));
+                return this.creerPiece((Monde) parametres.getFirst(), (String) parametres.get(1));
 
             case "PORTE":
                 if (parametres.size() > 4) {
-                    return this.creerPorteAvecSerrure((Monde) parametres.get(0), (String) parametres.get(1),
+                    return this.creerPorteAvecSerrure((Monde) parametres.getFirst(), (String) parametres.get(1),
                             (Piece) parametres.get(2), (Piece) parametres.get(3), (Serrure) parametres.get(4));
                 }
                 else {
-                    return this.creerPorte((Monde) parametres.get(0), (String) parametres.get(1),
+                    return this.creerPorte((Monde) parametres.getFirst(), (String) parametres.get(1),
                             (Piece) parametres.get(2), (Piece) parametres.get(3));
                 }
 
             case "SERRURE":
-                return this.creerSerrure((Monde) parametres.get(0));
+                return this.creerSerrure((Monde) parametres.getFirst());
 
             case "CLE":
-                return this.creerCle((Porte) parametres.get(0), (Piece) parametres.get(1));
+                return this.creerCle((Porte) parametres.getFirst(), (Piece) parametres.get(1));
 
             case "HUMAIN":
                 List<Objet> objets = new ArrayList<>();
                 for (int i = 5; i < parametres.size(); i++) {
                     objets.add((Objet) parametres.get(i));
                 }
-                return this.creerHumain((Monde) parametres.get(0), (String) parametres.get(1), (int) parametres.get(2),
+                return this.creerHumain((Monde) parametres.getFirst(), (String) parametres.get(1), (int) parametres.get(2),
                         (int) parametres.get(3), (Piece) parametres.get(4), objets.toArray(new Objet[0]));
 
             case "MONSTRE":
-                return this.creerMonstre((Monde) parametres.get(0), (String) parametres.get(1), (int) parametres.get(2),
+                return this.creerMonstre((Monde) parametres.getFirst(), (String) parametres.get(1), (int) parametres.get(2),
                         (int) parametres.get(3), (Piece) parametres.get(4));
 
             case "PIEDDEBICHE":
-                return this.creerPiedDeBiche((Monde) parametres.get(0), (String) parametres.get(1), (Piece) parametres.get(2));
+                return this.creerPiedDeBiche((Monde) parametres.getFirst(), (String) parametres.get(1), (Piece) parametres.get(2));
 
             case "CDF_VIVANT_DANS_PIECE":
-                return this.creerConditionDeFinVivantDansPiece((EtatDuJeu) parametres.get(0),
+                return this.creerConditionDeFinVivantDansPiece((EtatDuJeu) parametres.getFirst(),
                         (Vivant) parametres.get(1), (Piece) parametres.get(2));
 
             case "CDF_VIVANT_MORT":
-                return this.creerConditionDeFinVivantMort((EtatDuJeu) parametres.get(0), (Vivant) parametres.get(1));
+                return this.creerConditionDeFinVivantMort((EtatDuJeu) parametres.getFirst(), (Vivant) parametres.get(1));
 
             case "CDF_VIVANT_POSSEDE_OBJETS":
                 List<Objet> objets2 = new ArrayList<>();
                 for (int i = 2; i < parametres.size(); i++) {
                     objets2.add((Objet) parametres.get(i));
                 }
-                return this.creerConditionDeFinVivantPossedeObjets((EtatDuJeu) parametres.get(0), (Vivant) parametres.get(1),
+                return this.creerConditionDeFinVivantPossedeObjets((EtatDuJeu) parametres.getFirst(), (Vivant) parametres.get(1),
                         objets2.toArray(new Objet[0]));
 
             case "CDF_VIVANT_DANS_PIECE_ET_POSSEDE_OBJETS":
@@ -145,14 +145,14 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
                 for (int i = 3; i < parametres.size(); i++) {
                     objets3.add((Objet) parametres.get(i));
                 }
-                return this.creerConditionDeFinVivantDansPieceEtPossedeObjets((EtatDuJeu) parametres.get(0),
+                return this.creerConditionDeFinVivantDansPieceEtPossedeObjets((EtatDuJeu) parametres.getFirst(),
                         (Vivant) parametres.get(1), (Piece) parametres.get(2), objets3.toArray(new Objet[0]));
-            /*case "CONJONCTION_CDF":
+            case "CONJONCTION_CDF":
                 List<ConditionDeFin> cdfs = new ArrayList<>();
                 for (int i = 1; i < parametres.size(); i++) {
                     cdfs.add((ConditionDeFin) parametres.get(i));
                 }
-                return creerConjonctionConditionDeFin((EtatDuJeu) parametres.get(0), cdfs.toArray(new ConditionDeFin[0]));*/
+                return creerConjonctionConditionDeFin((EtatDuJeu) parametres.getFirst(), cdfs.toArray(new ConditionDeFin[0]));
             default:
                 throw new FonctionInconnuException(String.format("Fonction inconnue : %s",fonction));
         }
@@ -235,12 +235,12 @@ public class LecteurGrammaire implements Visiteur, Lecteur {
         return condition;
     }
 
-    /*private ConjonctionConditionDeFin creerConjonctionConditionDeFin(
+    private ConjonctionConditionDeFin creerConjonctionConditionDeFin(
             EtatDuJeu etat, ConditionDeFin... conditions) {
         ConjonctionConditionDeFin conjonction = new ConjonctionConditionDeFin(etat, conditions);
         this.conditions.add(conjonction);
         return conjonction;
-    }*/
+    }
 
     //  Accesseurs
 
