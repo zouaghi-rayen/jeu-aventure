@@ -1,23 +1,46 @@
-\section{Création compilateur}
+\section{Création du compilateur }
 
-TODO
+Pour pouvoir créer un compilateur en capacité d'interpréter un fichier de configuration plus complexe que ceux utilisés en Programmation avancée, nous sommes passés par plusieurs étapes. 
+D'abord, à partir des consignes, nous devions choisir de passer ou non par un compilateur, puis écrire la grammaire pour ensuite la traduire dans un fichier jj qui pourrait être utilisé par JavaCC. 
+Et ensuite, nous devions coder un LecteurGrammaire qui implémenterait l'interface Lecteur, et permettrait donc d'obtenir, à partir du nom du fichier de configuration, le monde (et donc ses entités), ainsi que les conditins de fin d'une partie de jeu.
 
-\subsection{Grammaire}
+\subsection{Choix du compilateur}
 
-TODO
+Nous avons pour ce projet choisi d'utiliser un compilateur. Nous avons d'abord réfléchi à si c'était nécessaire, car certaines interprétations peuvent se faire uniquement avec des expressions régulières.
+Mais apès avoir étudié le fichier de configuration d'exemple ainsi que les consignes, nous avons conclu qu'on était obligés de passer par un compilateur. En effet, le fait que les paramètres d'un appel de fonction puissent être eux-mêmes des appels de fonction implique qu'il puisse y avoir plusieurs parenthèses ouvrantes et fermantes. Et avec uniquement des expressions régulières, il est impossible d'associer ces parenthèses deux à deux. 
+Nous avons donc commencé à réfléchir à la création d'un fichier jj d'Analyseur Syntaxique.
 
-\subsection{Analyse Lexicale} 
+\subsection{Grammaire et AST} 
 
-TODO
-
-
+À partir des consignes et de l'exemple de fichier de configuration, nous avons écrit la grammaire suivante : 
+\VerbatimInput{ressources/grammaire.txt}
+\textbf{Explication des points intéressants :}
+\begin{itemize}
+\item Nous avons imposé qu'un identifiant commence forcément par une lettre minucule, et puisse ensuite contenir des chiffres ou des "\_"
+\item L'axiome définit la configuration, qui est composée d'affectation(s)
+\item On peut voir qu'un appel de fonction peut bien être paramètre d'un appel de fonction 
+\end{itemize}
+\begin{figure}[H] % ou [htbp] selon le placement que tu veux
+    \centering
+    \includegraphics[width=\linewidth]{img/AST.png}
+    \caption{Arbre Syntaxique Abstrait correpondant à notre grammaire}
+    \label{fig:ast}
+\end{figure}
 \subsection{Analyse Syntaxique}
 
-TODO
+Il a été assez simple de traduire cette grammaire en un fichier jj car nous l'avions déjà fait dans le projet de compilation. 
+Nous avons tout de même dû créer des classes pour chaque nœud de l'AST. 
 
 \subsection{Analyse Sémantique}
 
-TODO
+La partie d'analyse Sémantique dans un compilateur représente l'étape où l'on vérifie que l'arbre est cohérent. Pour qu'un fichier soit cohérent, il y a deux conditions à respecter.
+\begin{enumerate}
+    \item les identifiants situés à gauche de l'affectation ne doivent pas être déjà utilisés
+    \item les identifiants situés dans des appels de fonction doivent avoir déjà été affectés
+\end{enumerate}
+Afin de respecter ces consignes, nous avons déduit que les nœuds de l'arbre essentiels à visiter étaient l'Affectation et les Paramètres. Cela implique que tous les nœuds mères soient également visitables. Vous pouvez donc voir sur la figure ~\ref{fig:ast} les nœuds visitables de l'AST.
 
-\subsection{Test}
-TODO
+Nous avons donc codé notre LecteurGrammaire. 
+D'abord, il implémente l'interface Visiteur, car il va visiter les nœuds visitables afin de décider si le fichier de configuration est correct.
+Ensuite, il contient aussi la partie d'analyse sémantique, car la classe LecteurGrammaire possède un attribut variables qui est un mapping des noms des entités du monde vers les entités. Ce mapping permet de savoir si un identifiant existe déjà dans le monde, et donc de décider si l'arbre est correct.
+Enfin, il implémente aussi l'interface Lecteur. Il possède donc deux attribus monde et conditions, qui sont retournés par les méthodes getMonde et getConditionsDeFin, afin de remplir son rôle de Lecteur.

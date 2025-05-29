@@ -1,9 +1,7 @@
 package fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait;
 
-import fr.insarouen.iti.patronsConception.visiteur.Visiteur;
 import fr.insarouen.iti.prog.aventure.EtatDuJeu;
-import fr.insarouen.iti.patronsConception.visiteur.Visitable;
-import java.lang.Throwable;
+
 
 public class Constante {
 

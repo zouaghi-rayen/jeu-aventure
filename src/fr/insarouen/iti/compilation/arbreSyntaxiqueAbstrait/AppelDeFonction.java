@@ -2,9 +2,7 @@ package fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait;
 
 //imports
 import fr.insarouen.iti.patronsConception.visiteur.Visitable;
-import fr.insarouen.iti.patronsConception.visiteur.Visiteur;
-import fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait.Parametre;
-import java.lang.Throwable;
+
 import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;

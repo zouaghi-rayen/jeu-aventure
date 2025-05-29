@@ -1,8 +1,6 @@
 package fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait;
 
 import fr.insarouen.iti.patronsConception.visiteur.Visitable;
-import fr.insarouen.iti.patronsConception.visiteur.Visiteur;
-import java.lang.Throwable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -26,10 +24,6 @@ public class Configuration implements Visitable{
     public List<Affectation> getAffectations(){
         return Collections.unmodifiableList(affectations);
     }
-    /**
-     * Permet d'accepter un visiteur à vister la racine de l'AST.
-     * @param v le visteur
-     * @throws Throwable
-     */
+   
 
 }

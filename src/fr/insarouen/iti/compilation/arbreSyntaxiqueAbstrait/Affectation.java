@@ -2,8 +2,6 @@ package fr.insarouen.iti.compilation.arbreSyntaxiqueAbstrait;
 
 //les imports
 import fr.insarouen.iti.patronsConception.visiteur.Visitable;
-import fr.insarouen.iti.patronsConception.visiteur.Visiteur;
-import java.lang.Throwable;
 
 public class Affectation implements Visitable{
 
