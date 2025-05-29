@@ -1,0 +1,25 @@
+
+\section{Structure Générale}
+
+
+
+
+\subsection{Base de données}
+
+Dans la partie BD, nous avons ajouté deux modules LecteurBaseDeDonnees et EnregistreurBaseDeDonnees implémentant respectivement les interfaces Lecteur et Enregistreur. Ces deux Classes ont donc la même fonctionnalité que leurs alias LecteurSerialisation et EnregistreurSerialisation, mais vont ici enregistrer et charger une partie dans une base de données en ligne via des requêtes SQL.
+
+\subsection{Compilation}
+
+TODO
+
+\subsection{UML et Design Patterns}
+
+Dans la partie UMLDP, nous avons créé une nouvelle classe abstraite nommée AbstractFactory proposant différentes fonctions de création d'éléments du jeu, notamment pour le Monde, les Monstres, les Pièces, etc. Nous avons par la suite créé des classes filles de cette dernières redéfinissant les fonctions abstraites de création d'éléments du jeu :
+
+- ITIAventureFactory : Crée un Monde, un Monstre, une Pièce, une Porte... Comme dans le projet ITI Aventure initial.
+
+- ITISpaceOpera : Crée une Galaxie, un Alien, un Vaisseau, un Téléporteur... 
+
+Lors de la lecture d'un fichier externe afin de charger une partie, notre Lecteur va vérifier de quel type de jeu est la partie qu'il contient (via l'identifiant en première ligne du fichier). Cette modularité permet de diversifier notre jeu, et de faciliter son développement futur aux mains d'autres développeurs pouvant ainsi créer de nouvelles classes filles d'AbstractFactory afin de laisser place à leur imagination.
+
+

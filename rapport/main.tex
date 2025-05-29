@@ -1,0 +1,45 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}       
+\usepackage[T1]{fontenc}          
+\usepackage[english,french]{babel}
+\usepackage{lmodern}              
+\usepackage{amsmath,amssymb}      
+\usepackage{graphicx}             
+\usepackage{float}                
+\usepackage{hyperref}             
+\usepackage{xcolor}
+\usepackage[a4paper, 
+    top=2.5cm,       
+    bottom=2.5cm,    
+    left=2.5cm,      
+    right=2.5cm,     
+    headheight=14pt, 
+    headsep=1cm,     
+    footskip=1cm,    
+    marginparwidth=2cm
+]{geometry}
+
+\setcounter{secnumdepth}{3}
+\usepackage{setspace}
+\onehalfspacing 
+\setcounter{tocdepth}{2}
+
+\include{entetepieddepage}
+
+\begin{document}
+
+\input{pagedegarde}
+
+\tableofcontents
+\newpage
+
+\input{introduction}
+\input{structuregenerale}
+\input{gestiondelabasededonnees}
+\input{creationcompilateur}
+\input{umldesignpatterns}
+\input{repartitiontravail}
+\input{conclusion}
+
+\end{document}
