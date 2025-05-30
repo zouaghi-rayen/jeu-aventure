@@ -9,7 +9,11 @@
 \usepackage{float}                
 \usepackage{hyperref}             
 \usepackage{xcolor}
-\usepackage{array}    
+\usepackage[toc,page]{appendix}
+
+    \renewcommand{\appendixname}{Annexe}
+\renewcommand{\appendixtocname}{Annexe}
+\renewcommand{\appendixpagename}{Annexe}\usepackage{array}    
 \usepackage{multirow}      
 \usepackage[a4paper, 
     top=2.5cm,       
@@ -44,5 +48,95 @@
 \input{umldesignpatterns}
 \input{repartitiontravail}
 \input{conclusion}
+
+%annexe
+\newpage
+\begin{appendices}
+\label{sec : annexe}
+\subsection{Code SQL pour créer la base de données}
+Voici le code SQL utilisé pour créer les tables.
+\begin{verbatim}
+
+    CREATE TABLE MONDE (
+    nom VARCHAR(30) PRIMARY KEY
+);
+
+CREATE TABLE PIECE (
+    nom VARCHAR(20) PRIMARY KEY,
+    nom_monde VARCHAR(30) NOT NULL,
+    FOREIGN KEY (nom_monde) REFERENCES MONDE(nom) ON DELETE CASCADE
+);
+
+CREATE TABLE PORTE (
+    nom VARCHAR(20) PRIMARY KEY,
+    etat VARCHAR(20),
+    nom_monde VARCHAR(30) NOT NULL,
+    FOREIGN KEY (nom_monde) REFERENCES MONDE(nom) ON DELETE CASCADE
+);
+
+CREATE TABLE PIED_DE_BICHE (
+    nom VARCHAR(20) PRIMARY KEY,
+    estDeplacable VARCHAR(20),
+    nom_piece VARCHAR(20),
+    FOREIGN KEY (nom_piece) REFERENCES PIECE(nom) ON DELETE CASCADE
+);
+
+CREATE TABLE JOUEURHUMAIN (
+    nom VARCHAR(20) PRIMARY KEY,
+    pointsdevie INTEGER,
+    pointsdeforce INTEGER,
+    nom_piece VARCHAR(20),
+    nom_monde VARCHAR(30) NOT NULL,
+    FOREIGN KEY (nom_monde) REFERENCES MONDE(nom) ON DELETE CASCADE
+);
+
+CREATE TABLE JOUEUR_POSSEDE_PIED_DE_BICHE (
+    nom_joueur VARCHAR(20),
+    nom_pdb VARCHAR(20),
+    nom_piece VARCHAR(20),
+    nom_monde VARCHAR(30) NOT NULL,
+    FOREIGN KEY (nom_joueur) REFERENCES JOUEURHUMAIN(nom) ON DELETE CASCADE,
+    FOREIGN KEY (nom_pdb) REFERENCES PIED_DE_BICHE(nom) ON DELETE CASCADE,
+    FOREIGN KEY (nom_piece) REFERENCES PIECE(nom) ON DELETE CASCADE,
+    FOREIGN KEY (nom_monde) REFERENCES MONDE(nom) ON DELETE CASCADE
+);
+
+CREATE TABLE PIECE_POSSEDE_PORTE (
+    nom_piece1 VARCHAR(20),
+    nom_piece2 VARCHAR(20),
+    nom_porte VARCHAR(20),
+    nom_monde VARCHAR(30) NOT NULL,
+    FOREIGN KEY (nom_piece1) REFERENCES PIECE(nom) ON DELETE CASCADE,
+    FOREIGN KEY (nom_piece2) REFERENCES PIECE(nom) ON DELETE CASCADE,
+    FOREIGN KEY (nom_porte) REFERENCES PORTE(nom) ON DELETE CASCADE,
+    FOREIGN KEY (nom_monde) REFERENCES MONDE(nom) ON DELETE CASCADE
+);
+
+CREATE TABLE PIECE_CONTIENT_PDB (
+    nom_piece VARCHAR(20),
+    nom_monde VARCHAR (30),
+    nom_pdb VARCHAR (20),
+    FOREIGN KEY (nom_piece) REFERENCES PIECE(nom) ON DELETE CASCADE,
+    FOREIGN KEY (nom_pdb) REFERENCES PIED_DE_BICHE(nom) ON DELETE CASCADE,
+    FOREIGN KEY (nom_monde) REFERENCES MONDE(nom) ON DELETE CASCADE
+);
+\end{verbatim}
+\vspace{0.5cm}
+\subsection{Code SQL pour supprimer la base de données}
+Voici le script créé afin de supprimer la base de données.
+\begin{verbatim}
+    
+DROP TABLE IF EXISTS PIECE_CONTIENT_PDB;
+DROP TABLE IF EXISTS PIECE_POSSEDE_PORTE;
+DROP TABLE IF EXISTS JOUEUR_POSSEDE_PIED_DE_BICHE;
+DROP TABLE IF EXISTS JOUEURHUMAIN;
+DROP TABLE IF EXISTS PIED_DE_BICHE;
+DROP TABLE IF EXISTS PORTE;
+DROP TABLE IF EXISTS PIECE;
+DROP TABLE IF EXISTS MONDE;
+
+
+\end{verbatim}
+\end{appendices}
 
 \end{document}

@@ -9,3 +9,8 @@
 out/
 target/
 
+*.aux
+*.log
+*.out
+*.pdf
+*.toc
