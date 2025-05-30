@@ -1,19 +1,44 @@
 \section{Répartition du Travail}
 Voici dans le tableau ci-joint, une répartition indicative des tâches réalisées par les membres de notre groupe :
 
-\begin{center}
-\begin{tabular}{|c|c|c|c|}
-  \hline
-  Iris & Design Patterns & Table SQL & Compil \\
-  \hline
-  Louis & Lecteur BD & UML & Compil \\
-  \hline
-  Rayen & Design Patterns & Table SQL & Compil \\
-  \hline
-    Zakaria & Enregistreur BD & UML & Compil \\
-  \hline
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{4cm}|p{2.5cm}|p{7.5cm}|}
+        \hline
+        \textbf{Partie} & \textbf{Membres} & \textbf{Tâches réalisées} \\
+        \hline
 
-\end{tabular}
-\end{center}
+        \multirow{2}{*}{BD} 
+        & Rayen, Iris & Passage du schéma Entité/Associations au modèle relationnel ; création des fichiers de création et de suppression des tables \\
+        \cline{2-3}
+        & Louis, Zakaria & Implémentation du \texttt{LecteurBD} et de l'\texttt{EnregistreurBD} \\
+        \hline
+
+        \multirow{3}{*}{Compilation}
+        & Tous & Réflexion sur la grammaire \\
+        \cline{2-3}
+        & Iris & Rédaction du fichier \texttt{.jj} du compilateur \\
+        \cline{2-3}
+        & Rayen, Iris & Implémentation des classes du compilateur et du \texttt{LecteurGrammaire} \\
+        \hline
+
+        \multirow{2}{*}{UMLDP}
+        & Tous & Réalisation de l’\texttt{AbstractFactory}, \texttt{ITIAventureFactory}, \texttt{ITISpaceOperaFactory} \\
+        \cline{2-3}
+        & Louis, Zakaria & Rédaction du fichier de test \\
+        \hline
+
+        \multirow{4}{*}{Rapport}
+        & Louis & Création de la structure du rapport \\
+        \cline{2-3}
+        & Iris & Rédaction de la partie Compilation \\
+        \cline{2-3}
+        & Rayen, qqn autre (?) & Rédaction de la partie BD \\
+        \hline
+    \end{tabular}
+    \caption{Matrice de répartition des tâches}
+\end{table}
+
 
 Néanmoins, nous avons tous abordé et étudié chaque partie de ce projet afin de le comprendre entièrement.

@@ -44,3 +44,9 @@ Nous avons donc codé notre LecteurGrammaire.
 D'abord, il implémente l'interface Visiteur, car il va visiter les nœuds visitables afin de décider si le fichier de configuration est correct.
 Ensuite, il contient aussi la partie d'analyse sémantique, car la classe LecteurGrammaire possède un attribut variables qui est un mapping des noms des entités du monde vers les entités. Ce mapping permet de savoir si un identifiant existe déjà dans le monde, et donc de décider si l'arbre est correct.
 Enfin, il implémente aussi l'interface Lecteur. Il possède donc deux attribus monde et conditions, qui sont retournés par les méthodes getMonde et getConditionsDeFin, afin de remplir son rôle de Lecteur.
+
+\subsection{Résultats}
+
+Pour tester notre compilateur, nous avons crée un script permettant de lire un fichier de configuration, le script \texttt{script\_compil.sh}. Avec le fichier de test jeu.txt, il écrit dans le terminal tout le monde et ses entités, ainsi que les conditons de fin. 
+%Par contre, si on l'utilise avec le fichier jeuMarchePas.txt, dans lequel on a remplacé bureau\_dir par bureau\_directeur à la ligne 18, on obtient l'erreur \textit{fr.insarouen.iti.compilation.exceptions.VariableNonDefinieException: bureau_directeur}.
+Par contre, si on l'utilise avec le fichier \texttt{jeuMarchePas.txt}, dans lequel on a remplacé \texttt{bureau\_dir} par \texttt{bureau\_directeur} à la ligne 18, on obtient l'erreur \texttt{fr.insarouen.\allowbreak iti.compilation.\allowbreak exceptions.\allowbreak VariableNonDefinieException: bureau\_directeur}.
