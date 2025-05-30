@@ -1,0 +1,81 @@
+Dans cette section, nous présentons en détail l'implémentation Java permettant d'enregistrer et de reconstituer un monde de jeu dans une base de données PostgreSQL. Cette alternative à la sérialisation repose sur l'utilisation du module JDBC et met en œuvre une architecture respectant les dépendances relationnelles entre les entités du monde (pièces, objets, joueurs, portes, etc.).
+
+\subsubsection{Architecture Générale}
+
+Le système repose sur trois classes principales :
+
+\begin{itemize}
+    \item \texttt{BaseDeDonnees} : une classe utilitaire assurant la connexion à la base PostgreSQL.
+    \item \texttt{EnregistreurBaseDeDonnees} : une implémentation de l'interface \texttt{Enregistreur} qui permet de sauvegarder un monde dans la base de données.
+    \item \texttt{LecteurBaseDeDonnees} : une implémentation de l'interface \texttt{Lecteur} qui permet de reconstituer un monde à partir des données présentes en base.
+\end{itemize}
+
+\subsubsection{Classe \texttt{BaseDeDonnees}}
+
+Cette classe fournit une interface simple pour exécuter des requêtes SQL vers la base de données PostgreSQL. Elle encapsule la logique de connexion, d’exécution de requêtes préparées et de gestion des exceptions.
+
+\paragraph{Connexion à la base :} 
+Le constructeur de la classe initialise la connexion à partir d’une URL JDBC, d’un identifiant et d’un mot de passe. Cette connexion est ensuite réutilisée par les autres classes (\texttt{EnregistreurBaseDeDonnees} et \texttt{LecteurBaseDeDonnees}) pour envoyer des requêtes SQL.
+
+\paragraph{Utilisation de \texttt{PreparedStatement} :}
+Plutôt que d’utiliser un \texttt{Statement} classique (via \texttt{createStatement()}), la classe \texttt{BaseDeDonnees} s’appuie sur l’interface \texttt{PreparedStatement} du module \texttt{java.sql} (via \texttt{prepareStatement()}). Cette approche permet de préparer des requêtes SQL dynamiques avec des paramètres (représentés par des \texttt{?}) et d’y injecter proprement les valeurs via des appels à \texttt{setString}, \texttt{setInt}, etc.
+
+Cette technique présente plusieurs avantages techniques majeurs :
+\begin{itemize}
+    \item Elle \textbf{prévient les injections SQL} en séparant clairement la structure de la requête des données injectées.
+    \item Elle \textbf{facilite la réutilisation des requêtes} avec différentes valeurs sans reconstruire entièrement la chaîne SQL.
+\end{itemize}
+
+\subsubsection{Classe \texttt{EnregistreurBaseDeDonnees}}
+
+L'objectif principal de cette classe est d'insérer correctement les entités et leurs relations dans la base, en respectant un \textbf{ordre strict d'insertion} dicté par les dépendances entre objets. Par exemple, une porte ne peut être insérée que si les pièces qu'elle relie ont déjà été enregistrées.
+
+\paragraph{Organisation de l'insertion :} L'ordre d'insertion dans les tables de la base de données est \textbf{essentiel}, car une insertion désordonnée peut violer les contraintes d'intégrité référentielle (par exemple, insérer une porte dont les pièces n'existent pas encore).
+
+Deux variables booléennes imposent l'ordre de l'insertion dans la base de données.  
+La première variable est \texttt{ajoutEntites} qui, lorsqu'elle est mise à \texttt{true}, indique que les entités doivent être enregistrées. Si la variable \texttt{ajoutRelations} est à \texttt{true}, les associations entre les entités doivent être enregistrées.    
+
+Pour garantir un enregistrement cohérent, l'enregistrement du monde est décomposé en deux étapes, chacune reposant sur des appels à la méthode générique \texttt{ecrireDansLaBDD}, avec des paramètres spécifiques :
+
+\begin{itemize}
+    \item \texttt{enregistrerEntites()} qui appelle la méthode \texttt{ecrireDansLaBDD(...)} avec \texttt{ajoutEntites = true} et \texttt{ajoutRelations = false},
+    \item \texttt{enregistrerRelations()} qui appelle la même méthode avec \texttt{ajoutEntites = false} et \texttt{ajoutRelations = true}.
+\end{itemize}
+
+Cette séparation garantit l'enregistrement des entités avant celui des relations et assure ainsi l'intégrité référentielle.
+
+\paragraph{Mapping nom de table / classe Java :} Une variable statique est utilisée pour établir la correspondance entre les noms de classes Java et les noms de tables SQL. Cela permet de rendre l'enregistreur générique et extensible.
+
+\subsubsection{Classe \texttt{LecteurBaseDeDonnees}}
+
+Cette classe est chargée de reconstruire un objet \texttt{Monde} à partir des données contenues dans la base.
+
+\paragraph{Ordre de reconstruction :} La lecture respecte également un ordre bien défini. Par exemple, pour recréer une \texttt{Porte}, il faut d'abord :
+
+\begin{enumerate}
+    \item Lire son nom et son état depuis la table \texttt{Porte} ;
+    \item Lire les noms des deux \texttt{Piece} qu'elle relie ;
+    \item S'assurer que ces pièces ont été reconstruites ;
+    \item Instancier la porte et l'ajouter au monde.
+\end{enumerate}
+
+\paragraph{Mapping dynamique :} De même que pour l'enregistrement, un mapping statique entre les tables SQL et les classes Java est utilisé, permettant de traiter dynamiquement les entités.
+
+\subsubsection{Conclusion sur la persistance}
+
+L'utilisation d'une base de données relationnelle constitue une alternative robuste à la sérialisation. Cette méthode permet :
+
+\begin{itemize}
+    \item Une meilleure lisibilité des données via SQL ;
+    \item Une évolutivité facilitée (nouvelles entités, colonnes) ;
+    \item Un découplage clair entre entités et relations.
+\end{itemize}
+
+Par ailleurs, une autre méthode de persistance sera introduite dans la suite du rapport : la reconstruction d'un monde à partir d'une compilation.
+
+\subsubsection{Tests et vérification}
+
+Un test de bout en bout permet de vérifier la fidélité de la sauvegarde et de la reconstruction d’un monde.  
+Nous avons créé une classe \texttt{TestBd} testant les deux fonctionnalités évoquées précédemment : on crée un nouveau monde supposé original, on le sauvegarde via la méthode \texttt{enregistrerPartie} de la classe \texttt{EnregistreurBaseDeDonnees} et on le récupère via la méthode \texttt{getMonde} de la classe \texttt{LecteurBaseDeDonnees} en l'affectant à un autre monde considéré comme reconstitué.  
+
+Ce test montre que les deux mondes, original et reconstitué, sont parfaitement égaux après un cycle complet de sauvegarde et de lecture via la base de données.
