@@ -12,24 +12,18 @@ Nous avons donc commencé à réfléchir à la création d'un fichier jj d'Analy
 
 \subsection{Grammaire et AST} 
 
-À partir des consignes et de l'exemple de fichier de configuration, nous avons écrit la grammaire suivante : 
-\VerbatimInput{ressources/grammaire.txt}
+À partir des consignes et de l'exemple de fichier de configuration, nous avons écrit la \href{https://gitlab.insa-rouen.fr/rzouaghi/pi-ja-ma/-/blob/main/rapport/ressources/grammaire.txt?ref_type=heads}{grammaire}.
 \textbf{Explication des points intéressants :}
 \begin{itemize}
 \item Nous avons imposé qu'un identifiant commence forcément par une lettre minucule, et puisse ensuite contenir des chiffres ou des "\_"
 \item L'axiome définit la configuration, qui est composée d'affectation(s)
 \item On peut voir qu'un appel de fonction peut bien être paramètre d'un appel de fonction 
 \end{itemize}
-\begin{figure}[H] % ou [htbp] selon le placement que tu veux
-    \centering
-    \includegraphics[width=\linewidth]{img/AST.png}
-    \caption{Arbre Syntaxique Abstrait correpondant à notre grammaire}
-    \label{fig:ast}
-\end{figure}
+
 \subsection{Analyse Syntaxique}
 
 Il a été assez simple de traduire cette grammaire en un fichier jj car nous l'avions déjà fait dans le projet de compilation. 
-Nous avons tout de même dû créer des classes pour chaque nœud de l'AST. 
+Nous avons tout de même dû créer des classes pour chaque nœud de l'AST correpondant à notre grammaire. 
 
 \subsection{Analyse Sémantique}
 
@@ -38,7 +32,7 @@ La partie d'analyse Sémantique dans un compilateur représente l'étape où l'o
     \item les identifiants situés à gauche de l'affectation ne doivent pas être déjà utilisés
     \item les identifiants situés dans des appels de fonction doivent avoir déjà été affectés
 \end{enumerate}
-Afin de respecter ces consignes, nous avons déduit que les nœuds de l'arbre essentiels à visiter étaient l'Affectation et les Paramètres. Cela implique que tous les nœuds mères soient également visitables. Vous pouvez donc voir sur la figure ~\ref{fig:ast} les nœuds visitables de l'AST.
+Afin de respecter ces consignes, nous avons déduit que les nœuds de l'arbre essentiels à visiter étaient l'Affectation et les Paramètres. Cela implique que tous les nœuds mères soient également visitables. Vous pouvez donc voir \href{https://gitlab.insa-rouen.fr/rzouaghi/pi-ja-ma/-/blob/main/rapport/img/AST.png?ref_type=heads}{ici} l'AST et les nœuds visitables.
 
 Nous avons donc codé notre LecteurGrammaire. 
 D'abord, il implémente l'interface Visiteur, car il va visiter les nœuds visitables afin de décider si le fichier de configuration est correct.
