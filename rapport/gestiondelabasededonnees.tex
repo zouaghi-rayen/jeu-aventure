@@ -10,25 +10,6 @@ Le modèle repose principalement sur les entités suivantes : \textbf{Monde}, \t
 \subsection{Partie SQL}
 
 La base de données qu'on a gérée est une base de données créée en utilisant PostgreSQL. 
-Ci-dessous une description détaillée de chaque table : 
-
-\begin{itemize}
-\item \textbf{MONDE} : Représente un monde de jeu. Chaque monde est identifié de manière unique par son nom.
-
-\item \textbf{PIECE} : Représente une salle dans un monde. Elle est identifiée par son nom et appartient à un monde via une clé étrangère \texttt{nom\_monde}, avec une suppression en cascade en cas de suppression du monde associé.
-
-\item \textbf{PORTE} : Représente une porte placée entre deux pièces. Elle possède un état (ouverte, fermée, verrouillée, etc.) et est rattachée à un monde via la clé étrangère \texttt{nom\_monde}.
-
-\item \textbf{PIED\_DE\_BICHE} : Représente un objet ramassable par le joueur. Chaque pied-de-biche est défini par son nom, son caractère déplaçable ou non, et peut être associé à une pièce dans laquelle il est situé.
-
-\item \textbf{JOUEURHUMAIN} : Représente un joueur contrôlé par l’utilisateur. Chaque joueur a un nom, des points de vie, des points de force, une position actuelle (pièce), et est lié à un monde. La position dans une pièce peut être utilisée pour déterminer l’état du jeu au cours du temps.
-
-\item \textbf{JOUEUR\_POSSEDE\_PIED\_DE\_BICHE} : Représente la possession d’un pied-de-biche par un joueur. Cette table modélise une relation \textbf{n-n} entre les joueurs et les objets. Elle contient aussi la pièce et le monde dans lesquels se situe l’action, ce qui permet de suivre l’évolution du jeu dans l’espace.
-
-\item \textbf{PIECE\_POSSEDE\_PORTE} : Modélise une relation entre deux pièces connectées par une porte donnée dans un monde. Cela permet de représenter dynamiquement la topologie du monde. La direction n'est pas stockée ici mais peut être implicite ou gérée dans la logique du jeu.
-
-\item \textbf{PIECE\_CONTIENT\_PDB} : Permet de relier une pièce à un pied-de-biche qui s’y trouve. Cette table peut être utile pour répertorier plusieurs objets dans une même salle, et gère aussi l’appartenance à un monde.
-\end{itemize}
 
 Chaque table utilise des \textbf{clés primaires} pour assurer l’unicité des enregistrements, et des \textbf{clés étrangères} avec l’option \texttt{ON DELETE CASCADE} afin d’assurer la cohérence des données lors de la suppression d’un élément. Pour plus de détails, vous pouvez vérifier les scripts de la création de la BD et de sa suppression en Annexe (cf ~\ref{sec : annexe}).
 
