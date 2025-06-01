@@ -1,12 +1,20 @@
 \section{UML et design patterns}
 
-TODO
+Dans cette partie du projet, nous avons ajouté de la modularité à notre jeu afin de permettre à d'autres développeurs de le modifier facilement et de l'adapter à leur souhait. Nous avons également amélioré le système de lecture de fichiers afin de prendre en compte cette modularité et enfin, nous avons nous-même créé une nouvelle version de notre jeu.
 
 \subsection{UML}
 
-TODO
+Tout d'abord, nous avons créé une classe abstraite AbstractFactory proposant des méthodes de création des objets caractérisant notre jeu (Monde, Pièce, Objet...) mais sans les développer. Ainsi, un développeur peut créer sa classe Factory fille d'AbstractFactory et redéfinir les méthodes de créations d'objets du jeu à sa guise.
+
+Par la suite, nous avons modifié nos Lecteurs afin de passer obligatoirement par les méthodes de création d'une Factory pour instancier des objets du jeu. Le choix de la Factory à utiliser se fait à la lecture du fichier de chargement, spécifiant en première ligne quelle est la Factory à utiliser.
+
+Ces modifications nous permettent ainsi de facilement définir de nouvelles identités de jeu et directement les implémenter dans nos lecteurs.
 
 \subsection{Design Patterns}
 
+Par la suite, nous avons créé un nouveau design pattern pour notre jeu : ITISpaceOpera. Tout d'abord, nous avons créé de nouvelles classes d'éléments de notre jeu, chacune étant fille de son homologue du jeu original : Galaxie prenant le rôle du Monde, Alien prenant le rôle du Monstre, Vaisseau prenant le rôle de Piece, et ainsi de suite.
+Ainsi, il nous est très facile de définir de nouveaux comportements pour ces objets, et obtenir un tout nouveau jeu. Enfin, nous avons créé une nouvelle Factory : ITISpaceOperaFactory, redéfinissant les méthodes creerMonde, creerPiece, etc... afin de renvoyer les classes du jeu ITISpaceOpera. Ainsi, à partir d'un nouveau fichier texte fourni, on peut charger une nouvelle partie d'ITISpaceOpera avec de nouveaux éléments de jeu.
 
+\subsection{Tests et Vérifications}
 
+Nous avons testé cette partie dans une classe testDP affichant dans un premier temps les éléments de notre partie afin de pouvoir les vérifier, puis en instanciant deux mondes lus à partir du même fichier en les comparant afin de tester la fonctionnalité du Lecteur à lire n'importe quel type de partie.
