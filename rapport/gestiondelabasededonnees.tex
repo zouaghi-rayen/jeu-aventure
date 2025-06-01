@@ -11,7 +11,7 @@ Le modèle repose principalement sur les entités suivantes : \textbf{Monde}, \t
 
 La base de données qu'on a gérée est une base de données créée en utilisant PostgreSQL. 
 
-Chaque table utilise des \textbf{clés primaires} pour assurer l’unicité des enregistrements, et des \textbf{clés étrangères} avec l’option \texttt{ON DELETE CASCADE} afin d’assurer la cohérence des données lors de la suppression d’un élément. Pour plus de détails, vous pouvez vérifier les scripts de la création de la BD et de sa suppression en Annexe (cf ~\ref{sec : annexe}).
+Chaque table utilise des \textbf{clés primaires} pour assurer l’unicité des enregistrements, et des \textbf{clés étrangères} avec l’option \texttt{ON DELETE CASCADE} afin d’assurer la cohérence des données lors de la suppression d’un élément. Pour plus de détails, vous pouvez vérifier les scripts de la \href{https://gitlab.insa-rouen.fr/rzouaghi/pi-ja-ma/-/blob/main/creation_table_bd.sql?ref_type=heads}{création de la BD} et de \href{https://gitlab.insa-rouen.fr/rzouaghi/pi-ja-ma/-/blob/main/suppr_table_bd.sql?ref_type=heads}{sa suppression} sur notre gitlab.
 
 \textbf{Critique et perspectives d’amélioration}\\
 Lors de la soutenance avec le professeur, nous avons discuté des choix de conception concernant les clés primaires dans notre modèle relationnel. Actuellement, les entités principales utilisent comme clé primaire des attributs de type chaîne de caractères (notamment les noms) qui sont directement signifiants dans le contexte du jeu. Cependant, il a été suggéré qu’il serait préférable d’utiliser des identifiants numériques en tant que clés primaires.
